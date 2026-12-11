@@ -417,7 +417,7 @@ def parse_idp_review(path, project_id):
         'student': "Civil Engineering IDP Group",
         'year': '2024–25',
         'professor': guide or "Department Faculty",
-ø        'semester': semester or "6th Semester",
+        'semester': semester or "6th Semester",
         'teamSize': team_size,
         'domain': "Industrial & Interdisciplinary Project",
         'description': desc_summary[:280],
