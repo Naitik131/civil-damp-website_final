@@ -13,11 +13,12 @@
  */
 
 import { useState, useEffect, useCallback } from 'react'
-import { useSearchParams } from 'react-router-dom'
+import { useSearchParams, Link } from 'react-router-dom'
 import { MapPin, Clock, X, ChevronRight, ExternalLink, Mail, Award, CheckCircle2, BookOpen, Sparkles, User } from 'lucide-react'
 import { internships, competitions, professors, projects } from '../data/dummy'
+import { experienceBlogs } from '../data/experienceBlogsData'
 
-const TABS = ['Internship Stories', 'Research Profiles', 'Competitions']
+const TABS = ['Internship Stories', 'Placement Stories', 'Semester Exchange', 'Research Profiles']
 
 const categoryColors = {
   Core:           { bg: 'rgba(23,63,53,0.1)',   text: '#173F35' },
@@ -411,111 +412,131 @@ export default function Opportunities() {
         {/* ── TAB 0: Internship Stories ── */}
         {activeTab === 0 && (
           <div>
-            {/* Category and Subtag filter bar */}
-            <div className="flex flex-wrap items-center gap-2 mb-8" role="group" aria-label="Filter by category and track">
-              <span className="text-meta font-bold uppercase tracking-wider mr-1" style={{ color: '#8A8F88' }}>
-                Filter:
-              </span>
-              {['All', 'Core', 'Non-Core'].map(cat => (
-                <button
-                  key={cat}
-                  onClick={() => setCatFilter(cat)}
-                  className={`tab-pill ${catFilter === cat ? 'tab-pill-active' : 'tab-pill-inactive'}`}
-                  aria-pressed={catFilter === cat}
-                >
-                  {cat}
-                </button>
-              ))}
-
-              <span className="text-meta font-semibold mx-1" style={{ color: '#DDD9CC' }}>|</span>
-
-              {/* Non-Core subtags */}
-              {['Tech', 'Consult', 'Finance', 'Product'].map(sub => (
-                <button
-                  key={sub}
-                  onClick={() => setCatFilter(sub)}
-                  className={`tab-pill ${catFilter === sub ? 'tab-pill-active' : 'tab-pill-inactive'}`}
-                  aria-pressed={catFilter === sub}
-                >
-                  {sub}
-                </button>
-              ))}
-
-              <span className="text-meta font-semibold mx-1" style={{ color: '#DDD9CC' }}>|</span>
-
-              <button
-                key="Research"
-                onClick={() => setCatFilter('Research')}
-                className={`tab-pill ${catFilter === 'Research' ? 'tab-pill-active' : 'tab-pill-inactive'}`}
-                aria-pressed={catFilter === 'Research'}
-              >
-                Research
-              </button>
-            </div>
-
+            <p className="text-body mb-6" style={{ color: '#5A5F59', maxWidth: '56ch' }}>
+              Internship experiences shared by Civil Engineering seniors. Click any card to read the complete blog.
+            </p>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-              {filteredInternships.map(intern => {
-                const cc = categoryColors[intern.category] || { bg: '#F0EDE3', text: '#20241F' }
-                const sc = intern.subtag ? subtagColors[intern.subtag] : null
-                return (
-                  <button
-                    key={intern.id}
+              {experienceBlogs.filter(b => b.type === 'internship').map(blog => (
+                  <Link
+                    key={blog.id}
+                    to={`/opportunities/blog/${blog.id}`}
                     className="text-left rounded-2xl p-6 hover-lift transition-all flex flex-col justify-between"
-                    style={{ background: '#FFFFFF', border: '1px solid #DDD9CC', cursor: 'pointer' }}
-                    onClick={() => setModal({ item: intern, type: 'internship' })}
-                    aria-label={`Read story: ${intern.title} by ${intern.author}`}
+                    style={{ background: '#FFFFFF', border: '1px solid #DDD9CC', textDecoration: 'none' }}
                   >
                     <div>
                       <div className="flex items-center justify-between mb-3 flex-wrap gap-1.5">
-                        <div className="flex items-center gap-1.5">
-                          <span
-                            className="text-meta font-semibold px-2.5 py-0.5 rounded-full"
-                            style={{ background: cc.bg, color: cc.text }}
-                          >
-                            {intern.category}
-                          </span>
-                          {sc && (
-                            <span
-                              className="text-meta font-bold px-2 py-0.5 rounded-full"
-                              style={{ background: sc.bg, color: sc.text }}
-                            >
-                              {intern.subtag}
-                            </span>
-                          )}
-                        </div>
-                        <span className="text-meta" style={{ color: '#8A8F88' }}>{intern.company}</span>
+                        <span className="text-meta font-semibold px-2.5 py-0.5 rounded-full" style={{ background: 'rgba(23,63,53,0.1)', color: '#173F35' }}>
+                          Internship
+                        </span>
+                        <span className="text-meta" style={{ color: '#8A8F88' }}>{blog.company}</span>
                       </div>
                       <h3 className="text-card-title leading-snug mb-2" style={{ color: '#20241F' }}>
-                        {intern.title}
+                        {blog.title}
                       </h3>
-                      <div className="flex flex-wrap gap-3 text-small mb-3" style={{ color: '#8A8F88' }}>
-                        <span className="flex items-center gap-1"><MapPin size={12} />{intern.location}</span>
-                        <span className="flex items-center gap-1"><Clock size={12} />{intern.duration}</span>
-                      </div>
                       <p className="text-small leading-relaxed line-clamp-3" style={{ color: '#5A5F59' }}>
-                        {intern.excerpt}
+                        {blog.excerpt}
                       </p>
                     </div>
-                    <div
-                      className="flex items-center justify-between mt-4 pt-4"
-                      style={{ borderTop: '1px solid #F0EDE3' }}
-                    >
+                    <div className="flex items-center justify-between mt-4 pt-4" style={{ borderTop: '1px solid #F0EDE3' }}>
                       <span className="text-small" style={{ color: '#8A8F88' }}>
-                        {intern.author} · {intern.batch}
+                        {blog.author} · {blog.role}
                       </span>
-                      <span className="btn-text text-small" style={{ color: '#173F35', fontSize: '0.875rem' }}>
-                        Read story <ChevronRight size={13} />
+                      <span className="btn-text text-small inline-flex items-center gap-1" style={{ color: '#173F35', fontSize: '0.875rem' }}>
+                        Read blog <ChevronRight size={13} />
                       </span>
                     </div>
-                  </button>
-                )
-              })}
+                  </Link>
+                ))}
             </div>
           </div>
         )}
 
-        {/* ── TAB 1: Research Profiles ── */}
+        {/* ── TAB 1: Placement Stories ── */}
         {activeTab === 1 && (
+          <div>
+            <p className="text-body mb-6" style={{ color: '#5A5F59', maxWidth: '56ch' }}>
+              Placement experiences shared by Civil Engineering seniors. Click any card to read the complete blog.
+            </p>
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+              {experienceBlogs.filter(b => b.type === 'placement').map(blog => (
+                <Link
+                  key={blog.id}
+                  to={`/opportunities/blog/${blog.id}`}
+                  className="text-left rounded-2xl p-6 hover-lift transition-all flex flex-col justify-between"
+                  style={{ background: '#FFFFFF', border: '1px solid #DDD9CC', textDecoration: 'none' }}
+                >
+                  <div>
+                    <div className="flex items-center justify-between mb-3 flex-wrap gap-1.5">
+                      <span className="text-meta font-semibold px-2.5 py-0.5 rounded-full" style={{ background: 'rgba(37,99,235,0.1)', color: '#1d4ed8' }}>
+                        Placement
+                      </span>
+                      <span className="text-meta" style={{ color: '#8A8F88' }}>{blog.company}</span>
+                    </div>
+                    <h3 className="text-card-title leading-snug mb-2" style={{ color: '#20241F' }}>
+                      {blog.title}
+                    </h3>
+                    <p className="text-small leading-relaxed line-clamp-3" style={{ color: '#5A5F59' }}>
+                      {blog.excerpt}
+                    </p>
+                  </div>
+                  <div className="flex items-center justify-between mt-4 pt-4" style={{ borderTop: '1px solid #F0EDE3' }}>
+                    <span className="text-small" style={{ color: '#8A8F88' }}>
+                      {blog.author} · {blog.role}
+                    </span>
+                    <span className="btn-text text-small inline-flex items-center gap-1" style={{ color: '#173F35', fontSize: '0.875rem' }}>
+                      Read blog <ChevronRight size={13} />
+                    </span>
+                  </div>
+                </Link>
+              ))}
+            </div>
+          </div>
+        )}
+
+        {/* ── TAB 2: Semester Exchange ── */}
+        {activeTab === 2 && (
+          <div>
+            <p className="text-body mb-6" style={{ color: '#5A5F59', maxWidth: '56ch' }}>
+              Semester exchange experiences from Civil Engineering students abroad. Click any card to read the complete blog.
+            </p>
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+              {experienceBlogs.filter(b => b.type === 'semex').map(blog => (
+                <Link
+                  key={blog.id}
+                  to={`/opportunities/blog/${blog.id}`}
+                  className="text-left rounded-2xl p-6 hover-lift transition-all flex flex-col justify-between"
+                  style={{ background: '#FFFFFF', border: '1px solid #DDD9CC', textDecoration: 'none' }}
+                >
+                  <div>
+                    <div className="flex items-center justify-between mb-3 flex-wrap gap-1.5">
+                      <span className="text-meta font-semibold px-2.5 py-0.5 rounded-full" style={{ background: 'rgba(217,119,6,0.12)', color: '#b45309' }}>
+                        Semester Exchange
+                      </span>
+                      <span className="text-meta" style={{ color: '#8A8F88' }}>{blog.company}</span>
+                    </div>
+                    <h3 className="text-card-title leading-snug mb-2" style={{ color: '#20241F' }}>
+                      {blog.title}
+                    </h3>
+                    <p className="text-small leading-relaxed line-clamp-3" style={{ color: '#5A5F59' }}>
+                      {blog.excerpt}
+                    </p>
+                  </div>
+                  <div className="flex items-center justify-between mt-4 pt-4" style={{ borderTop: '1px solid #F0EDE3' }}>
+                    <span className="text-small" style={{ color: '#8A8F88' }}>
+                      {blog.company}
+                    </span>
+                    <span className="btn-text text-small inline-flex items-center gap-1" style={{ color: '#173F35', fontSize: '0.875rem' }}>
+                      Read blog <ChevronRight size={13} />
+                    </span>
+                  </div>
+                </Link>
+              ))}
+            </div>
+          </div>
+        )}
+
+        {/* ── TAB 3: Research Profiles ── */}
+        {activeTab === 3 && (
           <div>
             <p className="text-body mb-6" style={{ color: '#5A5F59', maxWidth: '56ch' }}>
               Faculty research profiles from the Department of Civil Engineering, IIT Bombay. Profiles link to official faculty pages. A listed area of research is not an open position — contact the faculty member directly.
@@ -700,8 +721,8 @@ export default function Opportunities() {
           </div>
         )}
 
-        {/* ── TAB 2: Competitions (AAKAAR & EERI only) ── */}
-        {activeTab === 2 && (
+        {/* ── TAB 4: Competitions (AAKAAR & EERI only) ── */}
+        {activeTab === 4 && (
           <div>
             <p className="text-body mb-8" style={{ color: '#5A5F59', maxWidth: '56ch' }}>
               Civil engineering student competitions — departmental flagship and international earthquake engineering chapters.

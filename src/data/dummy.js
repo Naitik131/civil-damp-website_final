@@ -135,69 +135,19 @@ export const projects = realAllProjects;
 
 
 // ===================== RESEARCH BOOKLET / FACULTY DIRECTORY =====================
-export const professors = [
-  {
-    id: 1,
-    isDemo: true,
-    name: "[DEMO] Prof. Tom V Mathew",
-    designation: "Head of Department & Professor (HAG)",
-    department: "Transportation Systems Engineering",
-    areas: ["Traffic Flow Modeling & Simulation", "Transportation Network Optimization", "Traffic Control & Management"],
-    email: "tvm@civil.iitb.ac.in",
-    phone: "+91-22-2576-7349",
-    website: "https://www.civil.iitb.ac.in/~vmtom",
-    note: "[DEMO ENTRY] Faculty research directory preview. Full faculty research profiles are maintained on the official departmental portal."
-  },
-];
+export const professors = [];
 
 export const departmentAwards = [];
 
-export const internships = [
-  {
-    id: 1,
-    isDemo: true,
-    title: "[DEMO] Structural Design Intern — Larsen & Toubro",
-    company: "Larsen & Toubro (Sample Entry)",
-    category: "Core",
-    subtag: null,
-    location: "Mumbai / Hyderabad",
-    duration: "2 months (Sample)",
-    author: "Senior Batch (Sample)",
-    batch: "B.Tech (Demo)",
-    date: "Summer 2024 (Sample)",
-    excerpt: "[DEMO DATA] Sample internship experience chronicle. Demonstrates how structural engineering design, ETABS modeling, and IS code checks apply in real high-rise construction. Authentic student internship reviews will appear here once compiled by the DAMP team.",
-  },
-];
+export const internships = [];
 
 export const scholarships = [];
 
-export const competitions = [
-  {
-    id: 1,
-    isDemo: true,
-    name: "[DEMO] AAKAAR Annual Civil Festival Competitions",
-    organizer: "Department of Civil Engineering, IIT Bombay",
-    category: "Departmental Flagship (Demo)",
-    description: "[DEMO DATA] Sample competition entry. AAKAAR is the annual technical festival of the Department of Civil Engineering at IIT Bombay, featuring BridgeIT, Seismic Design, Smart City challenges, and CiviQ quiz.",
-    highlights: ["BridgeIT (Truss load testing)", "Seismic Design Competition", "Smart City Planning Challenge"],
-  },
-];
+export const competitions = [];
 
 export const international = [];
 
-export const blogs = [
-  {
-    id: 1,
-    isDemo: true,
-    title: "[DEMO] Student Experience Chronicle: Navigating Civil Engineering at IIT Bombay",
-    author: "Senior Batch (Sample)",
-    batch: "B.Tech (Demo)",
-    date: "Demo Record",
-    category: "Internships",
-    excerpt: "[DEMO DATA] Sample student narrative. Preparation strategies, balancing coursework with lab work, and finding mentorship in the civil department. Real chronicles from the Civil DAMP Media team will be published here.",
-    bannerColor: "#173F35",
-  },
-];
+export const blogs = [];
 
 // ===================== TEAM =====================
 export const subgroupHeads = [
@@ -213,7 +163,6 @@ export const mentors = [
   { id: 2, name: "Naitik Agarwal", year: "2nd/3rd Year", subgroup: "Web", rollNo: "24B0665", email: "24b0665@iitb.ac.in", intro: "Hi, I'm Naitik Agarwal, a third-year Civil Engineering student at IIT Bombay from Kishangarh, Rajasthan. I’m interested in AI/ML, enjoy organizing student initiatives, and love creating realistic pencil portraits in my free time. I enjoy learning new things and connecting with people from diverse backgrounds.. ", photo: "/team-photos/naitik_agarwal.jpg" },
   { id: 3, name: "Atharva Lele", year: "2nd/3rd Year", subgroup: "Web", rollNo: "23B0658", email: "23b0658", intro: "Hello! I am Atharva from Pune, a 4th year undergrad student. Love to play Table Tennis and read fiction books. I am pursuing a minor degree in CSE and interned at Adobe this summer. ", photo: "/team-photos/atharva_lele.jpg" },
   { id: 4, name: "Rishabh Agarwal", year: "2nd/3rd Year", subgroup: "Web", rollNo: "23B0758", email: "23b0758@iitb.ac.in", intro: "I am a B.Tech student at IIT Bombay with experience in software development and machine learning. Currently interning at Microsoft, I enjoy building AI-driven solutions and solving complex problems through technology. Passionate about innovation, I continuously seek opportunities to learn, lead, and create impactful products.", photo: "/team-photos/rishabh_agarwal.jpg" },
-  { id: 5, name: "Mrunal Pachpande", year: "2nd/3rd Year", subgroup: "Web", rollNo: "23B0723", email: "23B0723", intro: "I'm passionate about creating products and experiences that make a meaningful impact. I enjoy bringing together people, ideas, and technology to solve problems and drive outcomes. Having led teams and worked across diverse stakeholders, I thrive in fast-paced environments where curiosity, ownership, and execution matter. Outside work, I enjoy dancing, reading, playing badminton, and continuously learning from the world around me.", photo: "/team-photos/mrunal_pachpande.jpg" },
   { id: 6, name: "Arinjay Nigam", year: "2nd/3rd Year", subgroup: "Blog & Media", rollNo: "24B0608", email: "24b0608@iitb.ac.in", intro: "Hi everyone! Arinjay here, I’m a thirdie in the Civil Department, interested in almost every sport there is, along with music, cinema and pretty much everything non-academic. And also I make amazing maggi. Always up for a chat and excited to kick things off!", photo: "/team-photos/arinjay_nigam.jpg" },
   { id: 7, name: "Maanya Agrawal", year: "2nd/3rd Year", subgroup: "Blog & Media", rollNo: "23B0678", email: "23b0678@iitb.ac.in", intro: "Hi, I’m Maanya Agrawal, a fourth-year Civil Engineering student at IIT Bombay. I enjoy solving problems, leading teams, and turning ideas into impact through sustainability and student initiatives. Outside academics, you’ll find me running, playing squash, going to the gym or obsessing over good food and great conversations.", photo: "/team-photos/maanya_agrawal.jpg" },
   { id: 8, name: "Manikarnika Sharma", year: "2nd/3rd Year", subgroup: "Blog & Media", rollNo: "24B0670", email: "24b0670@iitb.ac.in", intro: "Hi Everyone! I'm Mani, a third year from Civil Engineering, I love playing basketball, Nimbooz, YouTube, soft rock music, The Office, doomscrolling pinterest, conspiracy theories, coffee and ranting about minor inconveniences. If you see me around, feel free to reach out and say hi! ", photo: "/team-photos/manikarnika_sharma.jpg" },
@@ -264,6 +213,7 @@ export const dampc = [
     subgroup: 'Overall Coordinator',
     year: '4th Year, B.Tech',
     rollNo: '23B0666',
+    photo: '/team-photos/vivaan_jain.jpg',
     email: '',
     ldap: '23b0666@iitb.ac.in',
     phone: '+91 85910 38625',

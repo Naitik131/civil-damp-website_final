@@ -7,6 +7,7 @@ import Home from './pages/Home'
 import Academics from './pages/Academics'
 import CourseReviewPage from './pages/CourseReviewPage'
 import Opportunities from './pages/Opportunities'
+import ExperienceBlogPage from './pages/ExperienceBlogPage'
 import Team from './pages/Team'
 import BlogDetail from './pages/BlogDetail'
 
@@ -27,6 +28,7 @@ function App() {
               <Route path="/academics" element={<Academics />} />
               <Route path="/academics/review/:id" element={<CourseReviewPage />} />
               <Route path="/opportunities" element={<Opportunities />} />
+              <Route path="/opportunities/blog/:id" element={<ExperienceBlogPage />} />
               <Route path="/team" element={<Team />} />
               <Route path="/blogs/:id" element={<BlogDetail />} />
               {/* Legacy route redirects — previously these showed empty pages */}

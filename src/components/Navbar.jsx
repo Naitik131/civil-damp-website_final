@@ -16,8 +16,9 @@ const navItems = [
     label: 'Experiences', path: '/opportunities',
     children: [
       { label: 'Internship Stories', path: '/opportunities?tab=0' },
-      { label: 'Research & Projects (BTP/IDP)', path: '/opportunities?tab=1' },
-      { label: 'Competitions & Events', path: '/opportunities?tab=2' },
+      { label: 'Placement Stories', path: '/opportunities?tab=1' },
+      { label: 'Semester Exchange', path: '/opportunities?tab=2' },
+      { label: 'Research & Projects (BTP/IDP)', path: '/opportunities?tab=3' },
     ],
   },
   { label: 'Team', path: '/team' },
