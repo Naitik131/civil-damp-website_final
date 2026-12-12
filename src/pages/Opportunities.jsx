@@ -356,6 +356,7 @@ export default function Opportunities() {
   const tabParam = rawTab >= 0 && rawTab < TABS.length ? rawTab : 0
   const [activeTab, setActiveTab] = useState(tabParam)
   const [catFilter, setCatFilter] = useState('All')
+  const [trackFilter, setTrackFilter] = useState('All')
   const [deptFilter, setDeptFilter] = useState('All')
   const [projFilter, setProjFilter] = useState('All')
   const [modal, setModal] = useState({ item: null, type: null })
@@ -450,43 +451,66 @@ export default function Opportunities() {
         {/* ── TAB 0: Internship Stories ── */}
         {activeTab === 0 && (
           <div>
-            <p className="text-body mb-6" style={{ color: '#5A5F59', maxWidth: '56ch' }}>
-              Internship experiences shared by Civil Engineering seniors. Click any card to read the complete blog.
-            </p>
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-              {experienceBlogs.filter(b => b.type === 'internship').map(blog => {
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-7">
+              <p className="text-body" style={{ color: '#5A5F59', maxWidth: '52ch' }}>
+                Internship experiences shared by Civil Engineering seniors. Click any card to read the complete story.
+              </p>
+              <div className="flex flex-wrap gap-1.5" role="group" aria-label="Filter by track">
+                {['All', 'Tech & Product', 'Finance & Consult', 'Research', 'Core & Ops'].map(track => (
+                  <button
+                    key={track}
+                    onClick={() => setTrackFilter(track)}
+                    className={`tab-pill ${trackFilter === track ? 'tab-pill-active' : 'tab-pill-inactive'}`}
+                    style={{ fontSize: '0.8rem', padding: '0.35rem 0.85rem' }}
+                  >
+                    {track}
+                  </button>
+                ))}
+              </div>
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              {experienceBlogs
+                .filter(b => b.type === 'internship')
+                .filter(b => trackFilter === 'All' || getBlogTrack(b).label === trackFilter)
+                .map(blog => {
                 const Icon = getBlogIcon(blog)
                 const track = getBlogTrack(blog)
                 return (
                   <Link
                     key={blog.id}
                     to={`/opportunities/blog/${blog.id}`}
-                    className="group text-left rounded-2xl p-6 hover-lift transition-all flex flex-col justify-between relative overflow-hidden shadow-xs"
-                    style={{ background: '#FFFFFF', border: '1px solid #DDD9CC', borderTop: '3px solid #173F35', textDecoration: 'none' }}
+                    className="group text-left rounded-2xl hover-lift transition-all flex flex-col justify-between overflow-hidden"
+                    style={{ background: '#FFFFFF', border: '1px solid #E2DFD3', boxShadow: '0 2px 10px rgba(23,63,53,0.04)', textDecoration: 'none' }}
                   >
                     <div>
-                      <div className="flex items-start justify-between mb-4 gap-2">
-                        <div className="flex items-center gap-2.5 min-w-0">
-                          <div className="w-10 h-10 rounded-xl flex items-center justify-center shrink-0" style={{ background: 'rgba(23,63,53,0.08)', color: '#173F35' }}>
-                            <Icon size={18} />
+                      <div className="px-6 pt-5 pb-4 flex items-start justify-between gap-3" style={{ background: 'linear-gradient(180deg, rgba(23,63,53,0.04) 0%, rgba(255,255,255,0) 100%)', borderBottom: '1px solid #F3F0E6' }}>
+                        <div className="flex items-center gap-3 min-w-0">
+                          <div className="w-11 h-11 rounded-xl flex items-center justify-center shrink-0" style={{ background: '#173F35', color: '#EBCB63' }}>
+                            <Icon size={20} />
                           </div>
                           <div className="min-w-0">
-                            <span className="text-meta font-bold block leading-tight truncate" style={{ color: '#173F35' }}>{blog.company}</span>
-                            <span className="text-meta truncate block" style={{ color: '#8A8F88', fontSize: '0.72rem' }}>{blog.role}</span>
+                            <h3 className="font-bold text-lg leading-tight truncate group-hover:text-[#173F35] transition-colors" style={{ color: '#20241F' }}>
+                              {blog.company}
+                            </h3>
+                            <p className="text-meta font-medium truncate mt-0.5" style={{ color: '#5A5F59' }}>
+                              {blog.role}
+                            </p>
                           </div>
                         </div>
                         <span className="text-meta font-semibold px-2.5 py-0.5 rounded-full shrink-0" style={{ background: track.bg, color: track.color, fontSize: '0.7rem' }}>
                           {track.label}
                         </span>
                       </div>
-                      <h3 className="text-card-title leading-snug mb-2 group-hover:text-[#173F35] transition-colors" style={{ color: '#20241F' }}>
-                        {blog.title}
-                      </h3>
-                      <p className="text-small leading-relaxed line-clamp-3" style={{ color: '#5A5F59' }}>
-                        {blog.excerpt}
-                      </p>
+                      <div className="px-6 pt-4 pb-2">
+                        <p className="text-small font-semibold leading-snug mb-2" style={{ color: '#20241F' }}>
+                          {blog.title}
+                        </p>
+                        <p className="text-small leading-relaxed line-clamp-3" style={{ color: '#6E736C' }}>
+                          {blog.excerpt}
+                        </p>
+                      </div>
                     </div>
-                    <div className="flex items-center justify-between mt-5 pt-3.5" style={{ borderTop: '1px solid #F0EDE3' }}>
+                    <div className="flex items-center justify-between mx-6 mt-4 py-3.5" style={{ borderTop: '1px solid #F0EDE3' }}>
                       <div className="flex items-center gap-2 min-w-0 pr-2">
                         <span className="w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold shrink-0" style={{ background: '#F0EDE3', color: '#173F35' }}>
                           {blog.author.charAt(0)}
@@ -495,8 +519,8 @@ export default function Opportunities() {
                           {blog.author}
                         </span>
                       </div>
-                      <span className="btn-text text-small inline-flex items-center gap-1 shrink-0" style={{ color: '#173F35', fontSize: '0.875rem' }}>
-                        Read blog <ChevronRight size={13} />
+                      <span className="inline-flex items-center gap-1 text-meta font-bold px-3 py-1 rounded-full shrink-0 transition-colors group-hover:bg-[#173F35] group-hover:text-[#F7F5EE]" style={{ background: '#F3F0E6', color: '#173F35' }}>
+                        Read <ChevronRight size={12} />
                       </span>
                     </div>
                   </Link>
@@ -509,44 +533,55 @@ export default function Opportunities() {
         {/* ── TAB 1: Placement Stories ── */}
         {activeTab === 1 && (
           <div>
-            <p className="text-body mb-6" style={{ color: '#5A5F59', maxWidth: '56ch' }}>
-              Placement experiences shared by Civil Engineering seniors. Click any card to read the complete blog.
+            <p className="text-body mb-7" style={{ color: '#5A5F59', maxWidth: '56ch' }}>
+              Placement experiences shared by Civil Engineering seniors. Click any card to read the complete story.
             </p>
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
               {experienceBlogs.filter(b => b.type === 'placement').map(blog => {
                 const Icon = getBlogIcon(blog)
                 return (
                   <Link
                     key={blog.id}
                     to={`/opportunities/blog/${blog.id}`}
-                    className="group text-left rounded-2xl p-6 hover-lift transition-all flex flex-col justify-between relative overflow-hidden"
-                    style={{ background: '#FFFFFF', border: '1px solid #DDD9CC', borderTop: '3px solid #1d4ed8', textDecoration: 'none' }}
+                    className="group text-left rounded-2xl hover-lift transition-all flex flex-col justify-between overflow-hidden"
+                    style={{ background: '#FFFFFF', border: '1px solid #E2DFD3', boxShadow: '0 2px 10px rgba(29,78,216,0.05)', textDecoration: 'none' }}
                   >
                     <div>
-                      <div className="flex items-center justify-between mb-4 gap-2">
-                        <div className="flex items-center gap-2.5">
-                          <div className="w-9 h-9 rounded-xl flex items-center justify-center shrink-0" style={{ background: 'rgba(37,99,235,0.08)', color: '#1d4ed8' }}>
-                            <Icon size={17} />
+                      <div className="px-6 pt-5 pb-4 flex items-start justify-between gap-3" style={{ background: 'linear-gradient(180deg, rgba(37,99,235,0.05) 0%, rgba(255,255,255,0) 100%)', borderBottom: '1px solid #F3F0E6' }}>
+                        <div className="flex items-center gap-3 min-w-0">
+                          <div className="w-11 h-11 rounded-xl flex items-center justify-center shrink-0" style={{ background: '#1e3a8a', color: '#DBEAFE' }}>
+                            <Icon size={20} />
                           </div>
-                          <div>
-                            <span className="text-meta font-bold block leading-tight" style={{ color: '#1d4ed8' }}>{blog.company}</span>
-                            <span className="text-meta" style={{ color: '#8A8F88', fontSize: '0.72rem' }}>Placement</span>
+                          <div className="min-w-0">
+                            <h3 className="font-bold text-lg leading-tight truncate group-hover:text-[#1d4ed8] transition-colors" style={{ color: '#20241F' }}>
+                              {blog.company}
+                            </h3>
+                            <p className="text-meta font-medium truncate mt-0.5" style={{ color: '#5A5F59' }}>
+                              {blog.role}
+                            </p>
                           </div>
                         </div>
                       </div>
-                      <h3 className="text-card-title leading-snug mb-2 group-hover:text-[#1d4ed8] transition-colors" style={{ color: '#20241F' }}>
-                        {blog.title}
-                      </h3>
-                      <p className="text-small leading-relaxed line-clamp-3" style={{ color: '#5A5F59' }}>
-                        {blog.excerpt}
-                      </p>
+                      <div className="px-6 pt-4 pb-2">
+                        <p className="text-small font-semibold leading-snug mb-2" style={{ color: '#20241F' }}>
+                          {blog.title}
+                        </p>
+                        <p className="text-small leading-relaxed line-clamp-3" style={{ color: '#6E736C' }}>
+                          {blog.excerpt}
+                        </p>
+                      </div>
                     </div>
-                    <div className="flex items-center justify-between mt-5 pt-3.5" style={{ borderTop: '1px solid #F0EDE3' }}>
-                      <span className="text-small truncate pr-2" style={{ color: '#8A8F88' }}>
-                        {blog.author} · {blog.role}
-                      </span>
-                      <span className="btn-text text-small inline-flex items-center gap-1 shrink-0" style={{ color: '#1d4ed8', fontSize: '0.875rem' }}>
-                        Read blog <ChevronRight size={13} />
+                    <div className="flex items-center justify-between mx-6 mt-4 py-3.5" style={{ borderTop: '1px solid #F0EDE3' }}>
+                      <div className="flex items-center gap-2 min-w-0 pr-2">
+                        <span className="w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold shrink-0" style={{ background: 'rgba(37,99,235,0.1)', color: '#1d4ed8' }}>
+                          {blog.author.charAt(0)}
+                        </span>
+                        <span className="text-small font-medium truncate" style={{ color: '#5A5F59' }}>
+                          {blog.author}
+                        </span>
+                      </div>
+                      <span className="inline-flex items-center gap-1 text-meta font-bold px-3 py-1 rounded-full shrink-0 transition-colors group-hover:bg-[#1e3a8a] group-hover:text-white" style={{ background: 'rgba(37,99,235,0.08)', color: '#1d4ed8' }}>
+                        Read <ChevronRight size={12} />
                       </span>
                     </div>
                   </Link>
@@ -559,42 +594,43 @@ export default function Opportunities() {
         {/* ── TAB 2: Semester Exchange ── */}
         {activeTab === 2 && (
           <div>
-            <p className="text-body mb-6" style={{ color: '#5A5F59', maxWidth: '56ch' }}>
-              Semester exchange experiences from Civil Engineering students abroad. Click any card to read the complete blog.
+            <p className="text-body mb-7" style={{ color: '#5A5F59', maxWidth: '56ch' }}>
+              Semester exchange experiences from Civil Engineering students abroad. Click any card to read the complete story.
             </p>
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
               {experienceBlogs.filter(b => b.type === 'semex').map(blog => (
                 <Link
                   key={blog.id}
                   to={`/opportunities/blog/${blog.id}`}
-                  className="group text-left rounded-2xl p-6 hover-lift transition-all flex flex-col justify-between relative overflow-hidden"
-                  style={{ background: '#FFFFFF', border: '1px solid #DDD9CC', borderTop: '3px solid #b45309', textDecoration: 'none' }}
+                  className="group text-left rounded-2xl hover-lift transition-all flex flex-col justify-between overflow-hidden"
+                  style={{ background: '#FFFFFF', border: '1px solid #E2DFD3', boxShadow: '0 2px 10px rgba(180,83,9,0.05)', textDecoration: 'none' }}
                 >
                   <div>
-                    <div className="flex items-center justify-between mb-4 gap-2">
-                      <div className="flex items-center gap-2.5">
-                        <div className="w-9 h-9 rounded-xl flex items-center justify-center shrink-0" style={{ background: 'rgba(217,119,6,0.1)', color: '#b45309' }}>
-                          <Globe size={17} />
-                        </div>
-                        <div>
-                          <span className="text-meta font-bold block leading-tight" style={{ color: '#b45309' }}>{blog.company}</span>
-                          <span className="text-meta" style={{ color: '#8A8F88', fontSize: '0.72rem' }}>Exchange</span>
-                        </div>
+                    <div className="px-6 pt-5 pb-4 flex items-center gap-3" style={{ background: 'linear-gradient(180deg, rgba(217,119,6,0.06) 0%, rgba(255,255,255,0) 100%)', borderBottom: '1px solid #F3F0E6' }}>
+                      <div className="w-11 h-11 rounded-xl flex items-center justify-center shrink-0" style={{ background: '#92400e', color: '#FEF3C7' }}>
+                        <Globe size={20} />
+                      </div>
+                      <div className="min-w-0">
+                        <h3 className="font-bold text-lg leading-tight truncate group-hover:text-[#b45309] transition-colors" style={{ color: '#20241F' }}>
+                          {blog.company}
+                        </h3>
+                        <p className="text-meta font-medium truncate mt-0.5" style={{ color: '#5A5F59' }}>
+                          {blog.title}
+                        </p>
                       </div>
                     </div>
-                    <h3 className="text-card-title leading-snug mb-2 group-hover:text-[#b45309] transition-colors" style={{ color: '#20241F' }}>
-                      {blog.title}
-                    </h3>
-                    <p className="text-small leading-relaxed line-clamp-3" style={{ color: '#5A5F59' }}>
-                      {blog.excerpt}
-                    </p>
+                    <div className="px-6 pt-4 pb-2">
+                      <p className="text-small leading-relaxed line-clamp-4" style={{ color: '#6E736C' }}>
+                        {blog.excerpt}
+                      </p>
+                    </div>
                   </div>
-                  <div className="flex items-center justify-between mt-5 pt-3.5" style={{ borderTop: '1px solid #F0EDE3' }}>
-                    <span className="text-small truncate pr-2" style={{ color: '#8A8F88' }}>
-                      {blog.company}
+                  <div className="flex items-center justify-between mx-6 mt-4 py-3.5" style={{ borderTop: '1px solid #F0EDE3' }}>
+                    <span className="text-small font-medium truncate pr-2" style={{ color: '#5A5F59' }}>
+                      Civil Engineering
                     </span>
-                    <span className="btn-text text-small inline-flex items-center gap-1 shrink-0" style={{ color: '#b45309', fontSize: '0.875rem' }}>
-                      Read blog <ChevronRight size={13} />
+                    <span className="inline-flex items-center gap-1 text-meta font-bold px-3 py-1 rounded-full shrink-0 transition-colors group-hover:bg-[#92400e] group-hover:text-white" style={{ background: 'rgba(217,119,6,0.1)', color: '#b45309' }}>
+                      Read <ChevronRight size={12} />
                     </span>
                   </div>
                 </Link>

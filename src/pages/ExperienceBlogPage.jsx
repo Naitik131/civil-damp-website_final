@@ -16,16 +16,35 @@ const typeMeta = {
 
 function renderInline(text) {
   const cleaned = text.replace(/\\&/g, '&').replace(/\\\|/g, '|')
-  const parts = cleaned.split(/(\*\*[^*]+\*\*)/g)
+  const parts = cleaned.split(/(\*\*[^*]+\*\*|\*[^*]+\*)/g)
   return parts.map((part, i) => {
     if (part.startsWith('**') && part.endsWith('**')) {
-      return <strong key={i} style={{ color: '#20241F' }}>{part.slice(2, -2)}</strong>
+      return <strong key={i} style={{ color: '#20241F', fontWeight: 700 }}>{part.slice(2, -2)}</strong>
+    }
+    if (part.startsWith('*') && part.endsWith('*') && part.length > 2) {
+      return <em key={i} style={{ color: '#5A5F59' }}>{part.slice(1, -1)}</em>
     }
     return part
   })
 }
 
-function BlogContent({ content }) {
+function isPlainSectionHeading(line) {
+  if (line.length > 52 || line.length < 4) return false
+  if (line.endsWith('.') || line.endsWith('?') || line.endsWith('!') || line.endsWith(':')) return false
+  if (line.startsWith('*') || line.startsWith('-') || line.startsWith('#')) return false
+  const words = line.split(/\s+/)
+  if (words.length > 6) return false
+  return /^[A-Z]/.test(line)
+}
+
+function isQuestionLine(line) {
+  const plain = line.replace(/\*\*/g, '').replace(/^#+\s*/, '').trim()
+  if (plain.startsWith('Q:') || plain.startsWith('Q.')) return true
+  if (plain.endsWith('?') && plain.length <= 160 && !plain.includes('. ')) return true
+  return false
+}
+
+function BlogContent({ content, accent }) {
   const lines = content.split('\n')
   const elements = []
   let listItems = []
@@ -33,9 +52,12 @@ function BlogContent({ content }) {
   const flushList = (keyPrefix) => {
     if (listItems.length > 0) {
       elements.push(
-        <ul key={`${keyPrefix}-ul`} className="list-disc pl-6 space-y-1.5 my-3" style={{ color: '#3A3F39' }}>
+        <ul key={`${keyPrefix}-ul`} className="space-y-2 my-4 pl-1">
           {listItems.map((item, idx) => (
-            <li key={idx} className="leading-relaxed">{renderInline(item)}</li>
+            <li key={idx} className="flex items-start gap-2.5 leading-relaxed" style={{ color: '#3A3F39', fontSize: '1.01rem' }}>
+              <span className="w-1.5 h-1.5 rounded-full mt-2.5 shrink-0" style={{ background: accent || '#173F35' }} />
+              <span>{renderInline(item)}</span>
+            </li>
           ))}
         </ul>
       )
@@ -51,7 +73,27 @@ function BlogContent({ content }) {
     }
     if (line === '---') {
       flushList(`line-${idx}`)
-      elements.push(<hr key={`hr-${idx}`} className="my-6" style={{ borderColor: '#E8E5DC' }} />)
+      elements.push(<hr key={`hr-${idx}`} className="my-7" style={{ borderColor: '#E8E5DC' }} />)
+      return
+    }
+    if (isQuestionLine(line)) {
+      flushList(`line-${idx}`)
+      const qText = line.replace(/^#+\s*/, '')
+      elements.push(
+        <div
+          key={`q-${idx}`}
+          className="mt-7 mb-3 px-4 py-3 rounded-xl font-semibold"
+          style={{
+            background: 'rgba(23,63,53,0.04)',
+            borderLeft: `3px solid ${accent || '#173F35'}`,
+            color: '#173F35',
+            fontSize: '1.05rem',
+            lineHeight: 1.45,
+          }}
+        >
+          {renderInline(qText)}
+        </div>
+      )
       return
     }
     if (line.startsWith('### ')) {
@@ -63,20 +105,21 @@ function BlogContent({ content }) {
       )
       return
     }
-    if (line.startsWith('## ')) {
+    if (line.startsWith('## ') || line.startsWith('# ')) {
       flushList(`line-${idx}`)
+      const text = line.replace(/^#+\s*/, '')
       elements.push(
         <h2 key={`h2-${idx}`} className="font-bold text-xl mt-8 mb-3 pb-2" style={{ color: '#173F35', borderBottom: '1px solid #F0EDE3' }}>
-          {renderInline(line.slice(3))}
+          {renderInline(text)}
         </h2>
       )
       return
     }
-    if (line.startsWith('# ')) {
+    if (isPlainSectionHeading(line)) {
       flushList(`line-${idx}`)
       elements.push(
-        <h2 key={`h1-${idx}`} className="font-bold text-xl mt-7 mb-2.5" style={{ color: '#173F35' }}>
-          {renderInline(line.slice(2))}
+        <h2 key={`sh-${idx}`} className="font-bold text-xl mt-8 mb-3 pb-2" style={{ color: '#173F35', borderBottom: '1px solid #F0EDE3' }}>
+          {renderInline(line)}
         </h2>
       )
       return
@@ -87,7 +130,7 @@ function BlogContent({ content }) {
     }
     flushList(`line-${idx}`)
     elements.push(
-      <p key={`p-${idx}`} className="leading-relaxed mb-3.5" style={{ color: '#3A3F39', fontSize: '1.02rem' }}>
+      <p key={`p-${idx}`} className="leading-relaxed mb-4" style={{ color: '#3A3F39', fontSize: '1.03rem' }}>
         {renderInline(line)}
       </p>
     )
@@ -166,7 +209,7 @@ export default function ExperienceBlogPage() {
 
       <div className="container-main" style={{ maxWidth: 820, paddingTop: '2rem', paddingBottom: '4rem' }}>
         <div className="rounded-2xl p-6 sm:p-10 shadow-xs" style={{ background: '#FFFFFF', border: '1px solid #DDD9CC', borderTop: `4px solid ${meta.accent}` }}>
-          <BlogContent content={blog.content} />
+          <BlogContent content={blog.content} accent={meta.accent} />
         </div>
 
         <div className="mt-8 flex items-center justify-between rounded-2xl p-5" style={{ background: '#FFFFFF', border: '1px solid #DDD9CC' }}>
