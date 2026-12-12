@@ -151,9 +151,9 @@ export const blogs = [];
 
 // ===================== TEAM =====================
 export const subgroupHeads = [
-  { id: 1, name: "Parv Seth", subgroup: "Web", year: "3rd/4th Year", rollNo: "23B0652", email: "comingsoon@iitb.ac.in", linkedin: "#", description: "Details coming soon...", photo: "" },
+  { id: 1, name: "Parv Seth", subgroup: "Web", year: "3rd/4th Year", rollNo: "23B0652", email: "comingsoon@iitb.ac.in", linkedin: "#", description: "Details coming soon...", photo: "/team-photos/parv.jpeg" },
   { id: 2, name: "Mrunal Pachpande", subgroup: "Blog & Media", year: "3rd/4th Year", rollNo: "23B0723", email: "comingsoon@iitb.ac.in", linkedin: "#", description: "Details coming soon...", photo: "/team-photos/mrunal_pachpande.jpg" },
-  { id: 3, name: "Aryan Kashyap", subgroup: "Events", year: "3rd/4th Year", rollNo: "23B0741", email: "comingsoon@iitb.ac.in", linkedin: "#", description: "Details coming soon...", photo: "" },
+  { id: 3, name: "Aryan Kashyap", subgroup: "Events", year: "3rd/4th Year", rollNo: "23B0741", email: "comingsoon@iitb.ac.in", linkedin: "#", description: "Details coming soon...", photo: "/team-photos/aryan.jpg" },
   { id: 4, name: "Puranjay Bansal", subgroup: "Core & Research", year: "3rd/4th Year", rollNo: "23B0731", email: "comingsoon@iitb.ac.in", linkedin: "#", description: "Details coming soon...", photo: "/team-photos/puranjay_bansal.jpeg" },
   { id: 5, name: "Prateek Jadhao", subgroup: "Resources", year: "3rd/4th Year", rollNo: "23B0719", email: "comingsoon@iitb.ac.in", linkedin: "#", description: "Details coming soon...", photo: "/team-photos/prateek.jpeg" },
 ];
