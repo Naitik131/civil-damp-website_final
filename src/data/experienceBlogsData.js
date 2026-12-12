@@ -182,7 +182,7 @@ export const experienceBlogs = [
   },
   {
     "id": "placement-dev-joshi-stripe",
-    "type": "placement",
+    "type": "internship",
     "title": "From Civil to Code: Dev Joshi's Road to Stripe",
     "author": "Dev Joshi",
     "company": "Stripe",
@@ -213,7 +213,7 @@ export const experienceBlogs = [
   {
     "id": "semex-insa-lyon",
     "type": "semex",
-    "title": "Semester Exchange Experience: Lyon, INSA Lyon",
+    "title": "Lyon, INSA Lyon",
     "author": "Civil Engineering Student",
     "company": "INSA Lyon, France",
     "role": "Semester Exchange",
@@ -223,7 +223,7 @@ export const experienceBlogs = [
   {
     "id": "semex-ctu-prague",
     "type": "semex",
-    "title": "Semester Exchange: Prague, CTU",
+    "title": "Prague, CTU",
     "author": "Civil Engineering Student",
     "company": "CTU Prague, Czech Republic",
     "role": "Semester Exchange",
@@ -233,7 +233,7 @@ export const experienceBlogs = [
   {
     "id": "semex-kaist-korea",
     "type": "semex",
-    "title": "Semester Exchange Experience: KAIST, South Korea",
+    "title": "KAIST, South Korea",
     "author": "Civil Engineering Student",
     "company": "KAIST, South Korea",
     "role": "Semester Exchange",

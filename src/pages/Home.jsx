@@ -384,14 +384,23 @@ export default function Home() {
                     className="flex items-start gap-4 rounded-2xl p-4 transition-colors"
                     style={{ background: 'rgba(247,245,238,0.08)', border: '1px solid rgba(235,203,99,0.2)' }}
                   >
-                    {/* Initials avatar */}
-                    <div
-                      className="w-11 h-11 rounded-full shrink-0 flex items-center justify-center text-sm font-bold"
-                      style={{ background: '#EBCB63', color: '#173F35' }}
-                      aria-hidden="true"
-                    >
-                      {person.name.split(' ').map(w => w[0]).join('').slice(0, 2)}
-                    </div>
+                    {/* Avatar */}
+                    {person.photo ? (
+                      <img
+                        src={person.photo}
+                        alt={person.name}
+                        className="w-12 h-12 rounded-full object-cover shrink-0"
+                        style={{ border: '2px solid #EBCB63' }}
+                      />
+                    ) : (
+                      <div
+                        className="w-12 h-12 rounded-full shrink-0 flex items-center justify-center text-sm font-bold"
+                        style={{ background: '#EBCB63', color: '#173F35' }}
+                        aria-hidden="true"
+                      >
+                        {person.name.split(' ').map(w => w[0]).join('').slice(0, 2)}
+                      </div>
+                    )}
                     <div>
                       <p className="font-bold text-base" style={{ color: '#F7F5EE' }}>
                         {person.name}

@@ -5,13 +5,13 @@
 
 import { useEffect } from 'react'
 import { useParams, Link } from 'react-router-dom'
-import { ArrowLeft, User, Briefcase, Building2 } from 'lucide-react'
+import { ArrowLeft, User, Briefcase, Building2, Clock, Sparkles } from 'lucide-react'
 import { experienceBlogs } from '../data/experienceBlogsData'
 
 const typeMeta = {
-  internship: { label: 'Internship Blog', tab: 0, bg: 'rgba(23,63,53,0.1)', text: '#173F35' },
-  placement:  { label: 'Placement Blog',  tab: 1, bg: 'rgba(37,99,235,0.1)', text: '#1d4ed8' },
-  semex:      { label: 'Semester Exchange', tab: 2, bg: 'rgba(217,119,6,0.12)', text: '#b45309' },
+  internship: { label: 'Internship Blog', tab: 0, bg: 'rgba(23,63,53,0.1)', text: '#173F35', accent: '#173F35', heroBg: 'linear-gradient(135deg, #173F35 0%, #23594B 100%)' },
+  placement:  { label: 'Placement Blog',  tab: 1, bg: 'rgba(37,99,235,0.1)', text: '#1d4ed8', accent: '#1d4ed8', heroBg: 'linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%)' },
+  semex:      { label: 'Semester Exchange', tab: 2, bg: 'rgba(217,119,6,0.12)', text: '#b45309', accent: '#b45309', heroBg: 'linear-gradient(135deg, #78350f 0%, #b45309 100%)' },
 }
 
 function renderInline(text) {
@@ -57,7 +57,7 @@ function BlogContent({ content }) {
     if (line.startsWith('### ')) {
       flushList(`line-${idx}`)
       elements.push(
-        <h3 key={`h3-${idx}`} className="font-bold text-lg mt-6 mb-2" style={{ color: '#173F35' }}>
+        <h3 key={`h3-${idx}`} className="font-bold text-lg mt-7 mb-2.5 pl-3.5" style={{ color: '#173F35', borderLeft: '3px solid #EBCB63' }}>
           {renderInline(line.slice(4))}
         </h3>
       )
@@ -66,7 +66,7 @@ function BlogContent({ content }) {
     if (line.startsWith('## ')) {
       flushList(`line-${idx}`)
       elements.push(
-        <h2 key={`h2-${idx}`} className="font-bold text-xl mt-7 mb-2.5" style={{ color: '#173F35' }}>
+        <h2 key={`h2-${idx}`} className="font-bold text-xl mt-8 mb-3 pb-2" style={{ color: '#173F35', borderBottom: '1px solid #F0EDE3' }}>
           {renderInline(line.slice(3))}
         </h2>
       )
@@ -119,42 +119,63 @@ export default function ExperienceBlogPage() {
   }
 
   const meta = typeMeta[blog.type] || typeMeta.internship
+  const wordCount = blog.content.split(/\s+/).filter(Boolean).length
+  const readMins = Math.max(1, Math.round(wordCount / 200))
 
   return (
     <div id="main-content" style={{ background: '#F7F5EE', minHeight: '100vh', paddingTop: 64 }}>
       <div className="sticky z-20" style={{ top: 64, background: 'rgba(247,245,238,0.97)', backdropFilter: 'blur(12px)', borderBottom: '1px solid #E8E5DC' }}>
-        <div className="container-main py-3 flex items-center gap-3">
-          <Link to={`/opportunities?tab=${meta.tab}`} className="inline-flex items-center gap-1.5 text-small font-semibold hover:underline" style={{ color: '#173F35' }}>
-            <ArrowLeft size={15} /> All {meta.label}s
-          </Link>
-          <span style={{ color: '#DDD9CC' }}>&rsaquo;</span>
-          <span className="text-small font-semibold truncate" style={{ color: '#20241F' }}>{blog.company}</span>
+        <div className="container-main py-3 flex items-center justify-between gap-3">
+          <div className="flex items-center gap-3 min-w-0">
+            <Link to={`/opportunities?tab=${meta.tab}`} className="inline-flex items-center gap-1.5 text-small font-semibold hover:underline shrink-0" style={{ color: '#173F35' }}>
+              <ArrowLeft size={15} /> All {meta.label}s
+            </Link>
+            <span style={{ color: '#DDD9CC' }}>&rsaquo;</span>
+            <span className="text-small font-semibold truncate" style={{ color: '#20241F' }}>{blog.company}</span>
+          </div>
+          <span className="text-meta inline-flex items-center gap-1 shrink-0" style={{ color: '#8A8F88' }}>
+            <Clock size={13} /> {readMins} min read
+          </span>
         </div>
       </div>
 
-      <div className="container-main" style={{ maxWidth: 820, paddingTop: '2.5rem', paddingBottom: '4rem' }}>
-        <div className="mb-6">
+      {/* Hero Header */}
+      <div style={{ background: meta.heroBg, color: '#F7F5EE' }}>
+        <div className="container-main" style={{ maxWidth: 820, paddingTop: '2.5rem', paddingBottom: '2.5rem' }}>
           <div className="flex flex-wrap items-center gap-2 mb-3">
-            <span className="text-meta font-semibold px-2.5 py-1 rounded-full" style={{ background: meta.bg, color: meta.text }}>
-              {meta.label}
+            <span className="text-meta font-bold px-3 py-1 rounded-full inline-flex items-center gap-1.5" style={{ background: 'rgba(255,255,255,0.16)', color: '#F7F5EE' }}>
+              <Sparkles size={12} /> {meta.label}
             </span>
           </div>
-          <h1 className="font-bold mb-3" style={{ color: '#20241F', lineHeight: 1.2, fontSize: 'clamp(1.5rem, 4vw, 2.25rem)' }}>
+          <h1 className="font-bold mb-4" style={{ color: '#F7F5EE', lineHeight: 1.2, fontSize: 'clamp(1.6rem, 4vw, 2.35rem)' }}>
             {blog.title}
           </h1>
-          <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-small" style={{ color: '#5A5F59' }}>
-            <span className="inline-flex items-center gap-1.5"><User size={14} style={{ color: '#173F35' }} /> <strong>{blog.author}</strong></span>
-            <span>·</span>
-            <span className="inline-flex items-center gap-1.5"><Building2 size={14} style={{ color: '#173F35' }} /> {blog.company}</span>
-            <span>·</span>
-            <span className="inline-flex items-center gap-1.5"><Briefcase size={14} style={{ color: '#173F35' }} /> {blog.role}</span>
+          <div className="flex flex-wrap items-center gap-3 text-small" style={{ color: 'rgba(247,245,238,0.88)' }}>
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full" style={{ background: 'rgba(255,255,255,0.12)' }}>
+              <User size={13} /> <strong>{blog.author}</strong>
+            </span>
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full" style={{ background: 'rgba(255,255,255,0.12)' }}>
+              <Building2 size={13} /> {blog.company}
+            </span>
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full" style={{ background: 'rgba(255,255,255,0.12)' }}>
+              <Briefcase size={13} /> {blog.role}
+            </span>
           </div>
         </div>
+      </div>
 
-        <hr style={{ borderColor: '#E8E5DC', marginBottom: '1.75rem' }} />
-
-        <div className="rounded-2xl p-6 sm:p-8" style={{ background: '#FFFFFF', border: '1px solid #DDD9CC' }}>
+      <div className="container-main" style={{ maxWidth: 820, paddingTop: '2rem', paddingBottom: '4rem' }}>
+        <div className="rounded-2xl p-6 sm:p-10 shadow-xs" style={{ background: '#FFFFFF', border: '1px solid #DDD9CC', borderTop: `4px solid ${meta.accent}` }}>
           <BlogContent content={blog.content} />
+        </div>
+
+        <div className="mt-8 flex items-center justify-between rounded-2xl p-5" style={{ background: '#FFFFFF', border: '1px solid #DDD9CC' }}>
+          <span className="text-small" style={{ color: '#5A5F59' }}>
+            Explore more student experiences
+          </span>
+          <Link to={`/opportunities?tab=${meta.tab}`} className="btn-primary inline-flex items-center gap-2 text-small">
+            <ArrowLeft size={14} /> Back to {meta.label}s
+          </Link>
         </div>
       </div>
     </div>
