@@ -12,7 +12,7 @@
  * - Tab index reflected in URL so shared links survive reload
  */
 
-import { useState, useEffect, useCallback } from 'react'
+import { useState, useEffect, useCallback, useRef } from 'react'
 import { useSearchParams, Link } from 'react-router-dom'
 import { MapPin, Clock, X, ChevronRight, ExternalLink, Mail, Award, CheckCircle2, BookOpen, Sparkles, User, Building2, Briefcase, Code2, TrendingUp, Globe, FlaskConical } from 'lucide-react'
 import { internships, competitions, professors, projects } from '../data/dummy'
@@ -360,15 +360,25 @@ export default function Opportunities() {
   const [deptFilter, setDeptFilter] = useState('All')
   const [projFilter, setProjFilter] = useState('All')
   const [modal, setModal] = useState({ item: null, type: null })
+  const prevTabRef = useRef(tabParam)
 
   useEffect(() => { setActiveTab(tabParam) }, [tabParam])
+
+  useEffect(() => {
+    if (prevTabRef.current !== activeTab) {
+      prevTabRef.current = activeTab
+      window.scrollTo({ top: 0, left: 0, behavior: 'instant' })
+    }
+  }, [activeTab])
 
   const selectTab = useCallback((i) => {
     setActiveTab(i)
     setSearchParams({ tab: i }, { replace: true })
     setCatFilter('All')
+    setTrackFilter('All')
     setDeptFilter('All')
     setProjFilter('All')
+    window.scrollTo({ top: 0, left: 0, behavior: 'instant' })
   }, [setSearchParams])
 
   const filteredProjects = projects.filter(p => {
@@ -420,14 +430,13 @@ export default function Opportunities() {
         </div>
       </div>
 
-      {/* Sticky tabs */}
+      {/* Tabs — scrolls naturally with page header */}
       <div
-        className="sticky z-30"
-        style={{ top: 64, background: 'rgba(247,245,238,0.97)', backdropFilter: 'blur(12px)', borderBottom: '1px solid #E8E5DC' }}
+        style={{ background: '#F7F5EE', borderBottom: '1px solid #E8E5DC' }}
       >
         <div className="container-main">
           <div
-            className="flex gap-2 overflow-x-auto no-scrollbar py-3"
+            className="flex flex-wrap gap-2 py-3"
             role="tablist"
             aria-label="Experiences sections"
           >

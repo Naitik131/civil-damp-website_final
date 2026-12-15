@@ -14,6 +14,7 @@ const navCols = [
       { label: 'Course Reviews', path: '/academics?tab=0' },
       { label: 'Specializations & Labs', path: '/academics?tab=1' },
       { label: 'Academic Resources & PYQs', path: '/academics?tab=2' },
+      { label: 'Flipbook', path: '/academics?tab=3' },
     ],
   },
   {

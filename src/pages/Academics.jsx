@@ -10,7 +10,7 @@
  * - Tab 2: Academic Resources & PYQs with verified real PDF downloads
  */
 
-import { useState, useEffect, useCallback } from 'react'
+import { useState, useEffect, useCallback, useRef } from 'react'
 import { useSearchParams, useNavigate, Link } from 'react-router-dom'
 import {
   X,
@@ -34,9 +34,10 @@ import {
   Sparkles
 } from 'lucide-react'
 import ErrorBoundary from '../components/ErrorBoundary'
+import ResearchFlipbook from '../components/ResearchFlipbook'
 import { courseReviews, specializations, academicResources } from '../data/dummy'
 
-const TABS = ['Course Reviews', 'Specializations & Labs', 'Academic Resources & PYQs']
+const TABS = ['Course Reviews', 'Specializations & Labs', 'Academic Resources & PYQs', 'Flipbook']
 
 const REVIEW_COUNT = courseReviews.length
 
@@ -299,12 +300,11 @@ export default function Academics() {
   if (rawTabParam !== null) {
     if (rawTabParam === 'reviews' || rawTabParam === '0') tabParam = 0
     else if (rawTabParam === 'specializations' || rawTabParam === 'labs' || rawTabParam === '1') tabParam = 1
-    else if (rawTabParam === 'resources' || rawTabParam === 'pyqs' || rawTabParam === '2' || rawTabParam === '3') tabParam = 2
+    else if (rawTabParam === 'resources' || rawTabParam === 'pyqs' || rawTabParam === '2') tabParam = 2
+    else if (rawTabParam === 'flipbook' || rawTabParam === '3') tabParam = 3
     else {
       const parsed = parseInt(rawTabParam, 10)
-      if (parsed === 1) tabParam = 1
-      else if (parsed === 2 || parsed === 3) tabParam = 2
-      else if (parsed === 0) tabParam = 0
+      if (parsed >= 0 && parsed < TABS.length) tabParam = parsed
     }
   }
   const [activeTab, setActiveTab] = useState(tabParam)
@@ -313,12 +313,21 @@ export default function Academics() {
   const [typeFilter, setTypeFilter] = useState('All')
   const [searchQuery, setSearchQuery] = useState('')
   const [modal, setModal] = useState(null)
+  const prevTabRef = useRef(tabParam)
 
   useEffect(() => { setActiveTab(tabParam) }, [tabParam])
+
+  useEffect(() => {
+    if (prevTabRef.current !== activeTab) {
+      prevTabRef.current = activeTab
+      window.scrollTo({ top: 0, left: 0, behavior: 'instant' })
+    }
+  }, [activeTab])
 
   const selectTab = useCallback((i) => {
     setActiveTab(i)
     setSearchParams({ tab: i }, { replace: true })
+    window.scrollTo({ top: 0, left: 0, behavior: 'instant' })
   }, [setSearchParams])
 
   const filtered = courseReviews.filter(c => {
@@ -371,14 +380,13 @@ export default function Academics() {
         </div>
       </div>
 
-      {/* Tabs — sticky, tab index in URL */}
+      {/* Tabs — scrolls naturally with page header */}
       <div
-        className="sticky z-30"
-        style={{ top: 64, background: 'rgba(247,245,238,0.97)', backdropFilter: 'blur(12px)', borderBottom: '1px solid #E8E5DC' }}
+        style={{ background: '#F7F5EE', borderBottom: '1px solid #E8E5DC' }}
       >
         <div className="container-main">
           <div
-            className="flex gap-2 overflow-x-auto no-scrollbar py-3"
+            className="flex flex-wrap gap-2 py-3"
             role="tablist"
             aria-label="Academics sections"
           >
@@ -806,6 +814,11 @@ export default function Academics() {
               ))}
             </div>
           </div>
+        )}
+
+        {/* ── TAB 3: Flipbook ── */}
+        {activeTab === 3 && (
+          <ResearchFlipbook />
         )}
 
         </ErrorBoundary>

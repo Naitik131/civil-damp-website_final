@@ -486,3 +486,97 @@ body {
   transform: translateY(-4px);
   box-shadow: 0 16px 32px -8px rgba(32, 36, 31, 0.09);
 }
+
+/* ====================================================================
+   3D INTERACTIVE FLIPBOOK ANIMATIONS
+   ==================================================================== */
+.flipbook-stage {
+  perspective: 2400px;
+}
+
+.flipbook-leaf {
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.flipbook-face {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.flipbook-face-back {
+  transform: rotateY(180deg);
+}
+
+@keyframes flipNextSpread {
+  0%   { transform: rotateY(0deg); }
+  100% { transform: rotateY(-180deg); }
+}
+
+@keyframes flipPrevSpread {
+  0%   { transform: rotateY(0deg); }
+  100% { transform: rotateY(180deg); }
+}
+
+@keyframes flipSingleNext {
+  0%   { transform: rotateY(0deg) scale(1); opacity: 1; }
+  45%  { transform: rotateY(-38deg) scale(0.985); opacity: 0.9; }
+  100% { transform: rotateY(-90deg) scale(0.96); opacity: 0; }
+}
+
+@keyframes flipSinglePrev {
+  0%   { transform: rotateY(0deg) scale(1); opacity: 1; }
+  45%  { transform: rotateY(38deg) scale(0.985); opacity: 0.9; }
+  100% { transform: rotateY(90deg) scale(0.96); opacity: 0; }
+}
+
+@keyframes flipSingleReveal {
+  0%   { transform: rotateY(22deg) scale(0.98); opacity: 0; }
+  100% { transform: rotateY(0deg) scale(1); opacity: 1; }
+}
+
+@keyframes flipSingleRevealBack {
+  0%   { transform: rotateY(-22deg) scale(0.98); opacity: 0; }
+  100% { transform: rotateY(0deg) scale(1); opacity: 1; }
+}
+
+.animate-flip-next {
+  transform-origin: left center;
+  animation: flipNextSpread 0.62s cubic-bezier(0.645, 0.045, 0.355, 1) forwards;
+}
+
+.animate-flip-prev {
+  transform-origin: right center;
+  animation: flipPrevSpread 0.62s cubic-bezier(0.645, 0.045, 0.355, 1) forwards;
+}
+
+.animate-single-out-next {
+  transform-origin: left center;
+  animation: flipSingleNext 0.24s ease-in forwards;
+}
+
+.animate-single-out-prev {
+  transform-origin: right center;
+  animation: flipSinglePrev 0.24s ease-in forwards;
+}
+
+.animate-single-in-next {
+  transform-origin: left center;
+  animation: flipSingleReveal 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-single-in-prev {
+  transform-origin: right center;
+  animation: flipSingleRevealBack 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-flip-next,
+  .animate-flip-prev,
+  .animate-single-out-next,
+  .animate-single-out-prev,
+  .animate-single-in-next,
+  .animate-single-in-prev {
+    animation: none !important;
+  }
+}
