@@ -10,6 +10,7 @@ const navItems = [
       { label: 'Course Reviews', path: '/academics?tab=0' },
       { label: 'Specializations & Labs', path: '/academics?tab=1' },
       { label: 'Academic Resources & PYQs', path: '/academics?tab=2' },
+      { label: 'Flipbook', path: '/academics?tab=3' },
     ],
   },
   {
@@ -87,7 +88,7 @@ export default function Navbar() {
         ref={navRef}
         className="fixed top-0 left-0 right-0 w-full z-50 transition-transform duration-300"
         style={{
-          transform: visible ? 'translateY(0)' : 'translateY(-110%)',
+          transform: visible || mobileOpen ? 'translateY(0)' : 'translateY(-110%)',
           background: 'rgba(23, 63, 53, 0.97)',
           backdropFilter: 'blur(16px)',
           WebkitBackdropFilter: 'blur(16px)',

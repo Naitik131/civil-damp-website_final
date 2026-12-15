@@ -157,12 +157,11 @@ export default function Team() {
 
       {/* ── Subgroup filter ── */}
       <div
-        className="sticky z-30"
-        style={{ top: 64, background: 'rgba(247,245,238,0.97)', backdropFilter: 'blur(12px)', borderBottom: '1px solid #E8E5DC' }}
+        style={{ background: '#F7F5EE', borderBottom: '1px solid #E8E5DC' }}
       >
         <div className="container-main">
           <div
-            className="flex justify-center gap-2 overflow-x-auto no-scrollbar py-3"
+            className="flex flex-wrap justify-center gap-2 py-3"
             role="tablist"
             aria-label="Filter by subgroup"
           >

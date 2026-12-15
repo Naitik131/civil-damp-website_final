@@ -62,7 +62,7 @@ export default function CourseReviewPage() {
   const hasMetrics = item.metrics && Object.keys(item.metrics).length > 0
   return (
     <div id="main-content" style={{ background: "#F7F5EE", minHeight: "100vh", paddingTop: 64 }}>
-      <div className="sticky z-20" style={{ top: 64, background: "rgba(247,245,238,0.97)", backdropFilter: "blur(12px)", borderBottom: "1px solid #E8E5DC" }}>
+      <div style={{ background: "#F7F5EE", borderBottom: "1px solid #E8E5DC" }}>
         <div className="container-main py-3 flex items-center gap-3">
           <Link to="/academics?tab=0" className="inline-flex items-center gap-1.5 text-small font-semibold hover:underline" style={{ color: "#173F35" }}>
             <ArrowLeft size={15} /> All Course Reviews
