@@ -1098,7 +1098,7 @@ export const courseReviews = [
     "semester": 6,
     "difficulty": "Easy",
     "rating": 5,
-    "leniency": "94/10",
+    "leniency": "9.4/10",
     "senior": "Verified Senior Review",
     "batch": "B.Tech Senior",
     "metrics": {},
@@ -3153,7 +3153,7 @@ export const courseReviews = [
     "semester": 6,
     "difficulty": "Easy",
     "rating": 4,
-    "leniency": "80/10",
+    "leniency": "8.5/10",
     "senior": "Verified Senior Review",
     "batch": "B.Tech Senior",
     "metrics": {
