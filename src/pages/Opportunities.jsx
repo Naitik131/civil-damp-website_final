@@ -651,91 +651,120 @@ export default function Opportunities() {
         {/* ── TAB 3: Research Profiles ── */}
         {activeTab === 3 && (
           <div>
-            <p className="text-body mb-6" style={{ color: '#5A5F59', maxWidth: '56ch' }}>
-              Faculty research profiles from the Department of Civil Engineering, IIT Bombay. Profiles link to official faculty pages. A listed area of research is not an open position — contact the faculty member directly.
-            </p>
+            {professors.length > 0 ? (
+              <>
+                <p className="text-body mb-6" style={{ color: '#5A5F59', maxWidth: '56ch' }}>
+                  Faculty research profiles from the Department of Civil Engineering, IIT Bombay. Profiles link to official faculty pages. A listed area of research is not an open position — contact the faculty member directly.
+                </p>
 
-            {/* Department filter */}
-            <div className="flex flex-wrap gap-2 mb-8" role="group" aria-label="Filter by specialization">
-              {[
-                { label: 'All', val: 'All' },
-                { label: 'Transportation (TSE)', val: 'Transportation Systems Engineering' },
-                { label: 'Geotechnical (GTE)', val: 'Geotechnical Engineering' },
-                { label: 'Water Resources (WRE)', val: 'Water Resources Engineering' },
-                { label: 'Structural (STR)', val: 'Structural Engineering' },
-                { label: 'Ocean Engineering', val: 'Ocean Engineering' },
-                { label: 'Remote Sensing', val: 'Remote Sensing' },
-                { label: 'Construction Mgmt', val: 'Construction Technology And Management' },
-              ].map(dept => (
-                <button
-                  key={dept.val}
-                  onClick={() => setDeptFilter(dept.val)}
-                  className={`tab-pill ${deptFilter === dept.val ? 'tab-pill-active' : 'tab-pill-inactive'}`}
-                  aria-pressed={deptFilter === dept.val}
-                >
-                  {dept.label}
-                </button>
-              ))}
-            </div>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-              {filteredProfessors.map(prof => (
-                <div
-                  key={prof.id}
-                  className="rounded-2xl p-6 flex flex-col justify-between"
-                  style={{ background: '#FFFFFF', border: '1px solid #DDD9CC' }}
-                >
-                  <div>
-                    <span
-                      className="text-meta font-semibold px-2.5 py-0.5 rounded-full inline-block mb-3"
-                      style={{ background: 'rgba(23,63,53,0.08)', color: '#173F35' }}
+                {/* Department filter */}
+                <div className="flex flex-wrap gap-2 mb-8" role="group" aria-label="Filter by specialization">
+                  {[
+                    { label: 'All', val: 'All' },
+                    { label: 'Transportation (TSE)', val: 'Transportation Systems Engineering' },
+                    { label: 'Geotechnical (GTE)', val: 'Geotechnical Engineering' },
+                    { label: 'Water Resources (WRE)', val: 'Water Resources Engineering' },
+                    { label: 'Structural (STR)', val: 'Structural Engineering' },
+                    { label: 'Ocean Engineering', val: 'Ocean Engineering' },
+                    { label: 'Remote Sensing', val: 'Remote Sensing' },
+                    { label: 'Construction Mgmt', val: 'Construction Technology And Management' },
+                  ].map(dept => (
+                    <button
+                      key={dept.val}
+                      onClick={() => setDeptFilter(dept.val)}
+                      className={`tab-pill ${deptFilter === dept.val ? 'tab-pill-active' : 'tab-pill-inactive'}`}
+                      aria-pressed={deptFilter === dept.val}
                     >
-                      {prof.department}
-                    </span>
-                    <h3 className="font-bold text-lg mb-0.5" style={{ color: '#20241F' }}>{prof.name}</h3>
-                    <p className="text-small mb-3" style={{ color: '#8A8F88' }}>{prof.designation}</p>
-
-                    <div className="space-y-1 mb-4">
-                      {prof.areas.slice(0, 3).map((area, i) => (
-                        <p key={i} className="text-small" style={{ color: '#5A5F59' }}>
-                          · {area}
-                        </p>
-                      ))}
-                    </div>
-                  </div>
-
-                  <div className="pt-3" style={{ borderTop: '1px solid #F0EDE3' }}>
-                    <div className="flex items-center justify-between text-meta">
-                      {prof.email && (
-                        <a
-                          href={`mailto:${prof.email}`}
-                          className="flex items-center gap-1.5"
-                          style={{ color: '#8A8F88', textDecoration: 'none' }}
-                          onMouseEnter={e => { e.currentTarget.style.color = '#173F35' }}
-                          onMouseLeave={e => { e.currentTarget.style.color = '#8A8F88' }}
-                        >
-                          <Mail size={12} /> {prof.email}
-                        </a>
-                      )}
-                      {prof.website && (
-                        <a
-                          href={prof.website}
-                          target="_blank"
-                          rel="noreferrer"
-                          className="flex items-center gap-1 font-semibold"
-                          style={{ color: '#173F35' }}
-                        >
-                          Profile <ExternalLink size={11} />
-                        </a>
-                      )}
-                    </div>
-                  </div>
+                      {dept.label}
+                    </button>
+                  ))}
                 </div>
-              ))}
-            </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 mb-14">
+                  {filteredProfessors.map(prof => (
+                    <div
+                      key={prof.id}
+                      className="rounded-2xl p-6 flex flex-col justify-between"
+                      style={{ background: '#FFFFFF', border: '1px solid #DDD9CC' }}
+                    >
+                      <div>
+                        <span
+                          className="text-meta font-semibold px-2.5 py-0.5 rounded-full inline-block mb-3"
+                          style={{ background: 'rgba(23,63,53,0.08)', color: '#173F35' }}
+                        >
+                          {prof.department}
+                        </span>
+                        <h3 className="font-bold text-lg mb-0.5" style={{ color: '#20241F' }}>{prof.name}</h3>
+                        <p className="text-small mb-3" style={{ color: '#8A8F88' }}>{prof.designation}</p>
+
+                        <div className="space-y-1 mb-4">
+                          {prof.areas.slice(0, 3).map((area, i) => (
+                            <p key={i} className="text-small" style={{ color: '#5A5F59' }}>
+                              · {area}
+                            </p>
+                          ))}
+                        </div>
+                      </div>
+
+                      <div className="pt-3" style={{ borderTop: '1px solid #F0EDE3' }}>
+                        <div className="flex items-center justify-between text-meta">
+                          {prof.email && (
+                            <a
+                              href={`mailto:${prof.email}`}
+                              className="flex items-center gap-1.5"
+                              style={{ color: '#8A8F88', textDecoration: 'none' }}
+                              onMouseEnter={e => { e.currentTarget.style.color = '#173F35' }}
+                              onMouseLeave={e => { e.currentTarget.style.color = '#8A8F88' }}
+                            >
+                              <Mail size={12} /> {prof.email}
+                            </a>
+                          )}
+                          {prof.website && (
+                            <a
+                              href={prof.website}
+                              target="_blank"
+                              rel="noreferrer"
+                              className="flex items-center gap-1 font-semibold"
+                              style={{ color: '#173F35' }}
+                            >
+                              Profile <ExternalLink size={11} />
+                            </a>
+                          )}
+                        </div>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </>
+            ) : (
+              <div
+                className="rounded-3xl p-6 sm:p-8 mb-12 flex flex-col md:flex-row md:items-center justify-between gap-6"
+                style={{ background: '#FFFFFF', border: '1px solid #DDD9CC', boxShadow: '0 2px 12px rgba(23,63,53,0.04)' }}
+              >
+                <div>
+                  <span className="eyebrow eyebrow-forest mb-1.5 block">Faculty Research Directory</span>
+                  <h2 className="text-card-title mb-1.5" style={{ color: '#20241F' }}>
+                    Explore 17 Faculty Research Profiles in the Core &amp; Research Flipbook
+                  </h2>
+                  <p className="text-small" style={{ color: '#5A5F59', maxWidth: '58ch' }}>
+                    Read detailed faculty research backgrounds and student project expectations across CTAM, Geotechnical Engineering, Remote Sensing, and Water Resources.
+                  </p>
+                </div>
+                <div className="flex flex-wrap gap-3 shrink-0">
+                  <Link to="/academics?tab=3" className="btn-primary">
+                    <BookOpen size={16} />
+                    Open Research Flipbook
+                  </Link>
+                  <Link to="/academics?tab=1" className="btn-outline">
+                    <FlaskConical size={16} />
+                    Specializations &amp; Labs
+                  </Link>
+                </div>
+              </div>
+            )}
 
             {/* BTP / IDP Projects */}
-            <div className="mt-14">
+            <div>
               <div className="flex flex-wrap items-center justify-between gap-4 mb-3">
                 <div>
                   <h2 className="text-section" style={{ color: '#20241F' }}>
