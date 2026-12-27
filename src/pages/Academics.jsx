@@ -37,7 +37,7 @@ import ErrorBoundary from '../components/ErrorBoundary'
 import ResearchFlipbook from '../components/ResearchFlipbook'
 import { courseReviews, specializations, academicResources } from '../data/dummy'
 
-const TABS = ['Course Reviews', 'Specializations & Labs', 'Academic Resources & PYQs', 'Flipbook']
+const TABS = ['Course Reviews', 'Academic Resources & PYQs', 'Research Flipbook', 'Specializations & Labs']
 
 const REVIEW_COUNT = courseReviews.length
 
@@ -299,9 +299,9 @@ export default function Academics() {
   let tabParam = 0
   if (rawTabParam !== null) {
     if (rawTabParam === 'reviews' || rawTabParam === '0') tabParam = 0
-    else if (rawTabParam === 'specializations' || rawTabParam === 'labs' || rawTabParam === '1') tabParam = 1
-    else if (rawTabParam === 'resources' || rawTabParam === 'pyqs' || rawTabParam === '2') tabParam = 2
-    else if (rawTabParam === 'flipbook' || rawTabParam === '3') tabParam = 3
+    else if (rawTabParam === 'resources' || rawTabParam === 'pyqs' || rawTabParam === '1') tabParam = 1
+    else if (rawTabParam === 'flipbook' || rawTabParam === 'research-flipbook' || rawTabParam === '2') tabParam = 2
+    else if (rawTabParam === 'specializations' || rawTabParam === 'labs' || rawTabParam === '3') tabParam = 3
     else {
       const parsed = parseInt(rawTabParam, 10)
       if (parsed >= 0 && parsed < TABS.length) tabParam = parsed
@@ -642,70 +642,8 @@ export default function Academics() {
         )}
 
         
-        {/* ── TAB 1: Specializations & Labs ── */}
+        {/* ── TAB 1: Academic Resources & PYQs ── */}
         {activeTab === 1 && (
-          <div>
-            <p className="text-body mb-8" style={{ color: '#5A5F59', maxWidth: '56ch' }}>
-              The department offers research and postgraduate study across seven major specializations, supported by 17 advanced research laboratories.
-            </p>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              {specializations.map(spec => (
-                <div
-                  key={spec.id}
-                  className="rounded-3xl p-7 flex flex-col justify-between"
-                  style={{ background: '#FFFFFF', border: '1px solid #DDD9CC', boxShadow: '0 2px 10px rgba(23,63,53,0.04)' }}
-                >
-                  <div>
-                    <div className="flex items-start justify-between gap-3 mb-3">
-                      <h3 className="text-card-title" style={{ color: '#20241F' }}>{spec.name}</h3>
-                      {spec.head && (
-                        <span
-                          className="text-meta font-semibold px-2 py-0.5 rounded-full shrink-0"
-                          style={{ background: 'rgba(23,63,53,0.08)', color: '#173F35' }}
-                        >
-                          {spec.head}
-                        </span>
-                      )}
-                    </div>
-                    <p className="text-small leading-relaxed mb-5" style={{ color: '#5A5F59' }}>
-                      {spec.description}
-                    </p>
-                    <div>
-                      <p className="text-meta font-bold uppercase tracking-wider mb-2" style={{ color: '#8A8F88' }}>
-                        Key Laboratories
-                      </p>
-                      <ul className="space-y-1.5">
-                        {spec.keyLabs.map((lab, i) => (
-                          <li key={i} className="flex items-center gap-2 text-small" style={{ color: '#20241F' }}>
-                            <FlaskConical size={13} style={{ color: '#173F35', flexShrink: 0 }} />
-                            <span>{lab}</span>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-                  </div>
-                  {spec.url && (
-                    <div className="mt-6 pt-4" style={{ borderTop: '1px solid #F0EDE3' }}>
-                      <a
-                        href={spec.url}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="btn-text text-small"
-                        style={{ color: '#173F35' }}
-                      >
-                        Visit group portal <ExternalLink size={12} />
-                      </a>
-                    </div>
-                  )}
-                </div>
-              ))}
-            </div>
-          </div>
-        )}
-
-        
-        {/* ── TAB 2: Academic Resources & PYQs ── */}
-        {activeTab === 2 && (
           <div>
             <div className="mb-8">
               <h2 className="text-section mb-2" style={{ color: '#20241F' }}>
@@ -816,9 +754,70 @@ export default function Academics() {
           </div>
         )}
 
-        {/* ── TAB 3: Flipbook ── */}
-        {activeTab === 3 && (
+        {/* ── TAB 2: Research Flipbook ── */}
+        {activeTab === 2 && (
           <ResearchFlipbook />
+        )}
+
+        {/* ── TAB 3: Specializations & Labs ── */}
+        {activeTab === 3 && (
+          <div>
+            <p className="text-body mb-8" style={{ color: '#5A5F59', maxWidth: '56ch' }}>
+              The department offers research and postgraduate study across seven major specializations, supported by 17 advanced research laboratories.
+            </p>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              {specializations.map(spec => (
+                <div
+                  key={spec.id}
+                  className="rounded-3xl p-7 flex flex-col justify-between"
+                  style={{ background: '#FFFFFF', border: '1px solid #DDD9CC', boxShadow: '0 2px 10px rgba(23,63,53,0.04)' }}
+                >
+                  <div>
+                    <div className="flex items-start justify-between gap-3 mb-3">
+                      <h3 className="text-card-title" style={{ color: '#20241F' }}>{spec.name}</h3>
+                      {spec.head && (
+                        <span
+                          className="text-meta font-semibold px-2 py-0.5 rounded-full shrink-0"
+                          style={{ background: 'rgba(23,63,53,0.08)', color: '#173F35' }}
+                        >
+                          {spec.head}
+                        </span>
+                      )}
+                    </div>
+                    <p className="text-small leading-relaxed mb-5" style={{ color: '#5A5F59' }}>
+                      {spec.description}
+                    </p>
+                    <div>
+                      <p className="text-meta font-bold uppercase tracking-wider mb-2" style={{ color: '#8A8F88' }}>
+                        Key Laboratories
+                      </p>
+                      <ul className="space-y-1.5">
+                        {spec.keyLabs.map((lab, i) => (
+                          <li key={i} className="flex items-center gap-2 text-small" style={{ color: '#20241F' }}>
+                            <FlaskConical size={13} style={{ color: '#173F35', flexShrink: 0 }} />
+                            <span>{lab}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  </div>
+                  {spec.url && (
+                    <div className="mt-6 pt-4" style={{ borderTop: '1px solid #F0EDE3' }}>
+                      <a
+                        href={spec.url}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="btn-text text-small"
+                        style={{ color: '#173F35' }}
+                      >
+                        Visit group portal <ExternalLink size={12} />
+                      </a>
+                    </div>
+                  )}
+                </div>
+              ))}
+            </div>
+          </div>
         )}
 
         </ErrorBoundary>

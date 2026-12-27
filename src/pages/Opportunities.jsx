@@ -744,18 +744,18 @@ export default function Opportunities() {
                 <div>
                   <span className="eyebrow eyebrow-forest mb-1.5 block">Faculty Research Directory</span>
                   <h2 className="text-card-title mb-1.5" style={{ color: '#20241F' }}>
-                    Explore 17 Faculty Research Profiles in the Core &amp; Research Flipbook
+                    Explore 17 Faculty Research Profiles in the Research Flipbook
                   </h2>
                   <p className="text-small" style={{ color: '#5A5F59', maxWidth: '58ch' }}>
                     Read detailed faculty research backgrounds and student project expectations across CTAM, Geotechnical Engineering, Remote Sensing, and Water Resources.
                   </p>
                 </div>
                 <div className="flex flex-wrap gap-3 shrink-0">
-                  <Link to="/academics?tab=3" className="btn-primary">
+                  <Link to="/academics?tab=2" className="btn-primary">
                     <BookOpen size={16} />
                     Open Research Flipbook
                   </Link>
-                  <Link to="/academics?tab=1" className="btn-outline">
+                  <Link to="/academics?tab=3" className="btn-outline">
                     <FlaskConical size={16} />
                     Specializations &amp; Labs
                   </Link>

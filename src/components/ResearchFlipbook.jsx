@@ -623,7 +623,7 @@ export default function ResearchFlipbook() {
               Interactive Research Compendium · 5 Alphabetical Chapters
             </span>
             <h2 className="text-section" style={{ color: '#20241F' }}>
-              Core &amp; Research Flipbook
+              Research Flipbook
             </h2>
             <p className="text-body mt-1.5" style={{ color: '#5A5F59', maxWidth: '62ch' }}>
               Flip through faculty research profiles across CTAM, Geotechnical Engineering, Remote Sensing, and Water Resources — compiled in alphabetical order with student project expectations.

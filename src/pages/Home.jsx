@@ -48,7 +48,7 @@ const actions = [
     icon: FileText,
     label: 'Academic Resources & PYQs',
     desc: 'Department question paper archives, midsem/endsem papers, and verified study material directly from seniors.',
-    path: '/academics?tab=2',
+    path: '/academics?tab=1',
     cta: 'Browse resources',
     variant: 'outline',
   },
