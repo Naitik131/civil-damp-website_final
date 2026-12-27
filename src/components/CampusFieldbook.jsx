@@ -29,7 +29,7 @@ const DESTINATIONS = [
     id: 'research',
     label: 'Research',
     subLabel: 'Labs & faculty',
-    path: '/opportunities?tab=1',
+    path: '/opportunities?tab=3',
     icon: FlaskConical,
     nodeX: 280,
     nodeY: 175,

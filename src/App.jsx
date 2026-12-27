@@ -10,7 +10,6 @@ import CourseReviewPage from './pages/CourseReviewPage'
 import Opportunities from './pages/Opportunities'
 import ExperienceBlogPage from './pages/ExperienceBlogPage'
 import Team from './pages/Team'
-import BlogDetail from './pages/BlogDetail'
 
 function ScrollToTop() {
   const { pathname } = useLocation()
@@ -40,8 +39,9 @@ function App() {
               <Route path="/opportunities" element={<Opportunities />} />
               <Route path="/opportunities/blog/:id" element={<ExperienceBlogPage />} />
               <Route path="/team" element={<Team />} />
-              <Route path="/blogs/:id" element={<BlogDetail />} />
-              {/* Legacy route redirects — previously these showed empty pages */}
+              {/* Legacy route redirects */}
+              <Route path="/blogs/:id" element={<Navigate to="/opportunities?tab=0" replace />} />
+              <Route path="/blogs" element={<Navigate to="/opportunities?tab=0" replace />} />
               <Route path="/experience" element={<Navigate to="/opportunities?tab=0" replace />} />
               <Route path="/research-booklet" element={<Navigate to="/opportunities?tab=1" replace />} />
               {/* Catch-all 404 */}

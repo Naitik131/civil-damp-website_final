@@ -9,13 +9,37 @@ import { ArrowLeft, User, Briefcase, Building2, Clock, Sparkles } from 'lucide-r
 import { experienceBlogs } from '../data/experienceBlogsData'
 
 const typeMeta = {
-  internship: { label: 'Internship Blog', tab: 0, bg: 'rgba(23,63,53,0.1)', text: '#173F35', accent: '#173F35', heroBg: 'linear-gradient(135deg, #173F35 0%, #23594B 100%)' },
-  placement:  { label: 'Placement Blog',  tab: 1, bg: 'rgba(37,99,235,0.1)', text: '#1d4ed8', accent: '#1d4ed8', heroBg: 'linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%)' },
-  semex:      { label: 'Semester Exchange', tab: 2, bg: 'rgba(217,119,6,0.12)', text: '#b45309', accent: '#b45309', heroBg: 'linear-gradient(135deg, #78350f 0%, #b45309 100%)' },
+  internship: {
+    label: 'Internship Blog',
+    pluralLabel: 'Internship Blogs',
+    tab: 0,
+    bg: 'rgba(23,63,53,0.1)',
+    text: '#173F35',
+    accent: '#173F35',
+    heroBg: 'linear-gradient(135deg, #173F35 0%, #1E5246 60%, #23594B 100%)',
+  },
+  placement: {
+    label: 'Placement Blog',
+    pluralLabel: 'Placement Blogs',
+    tab: 1,
+    bg: 'rgba(23,63,53,0.1)',
+    text: '#173F35',
+    accent: '#173F35',
+    heroBg: 'linear-gradient(135deg, #173F35 0%, #1E5246 60%, #23594B 100%)',
+  },
+  semex: {
+    label: 'Semester Exchange',
+    pluralLabel: 'Semester Exchanges',
+    tab: 2,
+    bg: 'rgba(235,203,99,0.25)',
+    text: '#7c5e10',
+    accent: '#173F35',
+    heroBg: 'linear-gradient(135deg, #173F35 0%, #1E5246 60%, #23594B 100%)',
+  },
 }
 
 function renderInline(text) {
-  const cleaned = text.replace(/\\&/g, '&').replace(/\\\|/g, '|')
+  const cleaned = text.replace(/\\([&|*+!.~()[\]])/g, '$1')
   const parts = cleaned.split(/(\*\*[^*]+\*\*|\*[^*]+\*)/g)
   return parts.map((part, i) => {
     if (part.startsWith('**') && part.endsWith('**')) {
@@ -171,7 +195,7 @@ export default function ExperienceBlogPage() {
         <div className="container-main py-3 flex items-center justify-between gap-3">
           <div className="flex items-center gap-3 min-w-0">
             <Link to={`/opportunities?tab=${meta.tab}`} className="inline-flex items-center gap-1.5 text-small font-semibold hover:underline shrink-0" style={{ color: '#173F35' }}>
-              <ArrowLeft size={15} /> All {meta.label}s
+              <ArrowLeft size={15} /> All {meta.pluralLabel}
             </Link>
             <span style={{ color: '#DDD9CC' }}>&rsaquo;</span>
             <span className="text-small font-semibold truncate" style={{ color: '#20241F' }}>{blog.company}</span>
@@ -217,7 +241,7 @@ export default function ExperienceBlogPage() {
             Explore more student experiences
           </span>
           <Link to={`/opportunities?tab=${meta.tab}`} className="btn-primary inline-flex items-center gap-2 text-small">
-            <ArrowLeft size={14} /> Back to {meta.label}s
+            <ArrowLeft size={14} /> Back to {meta.pluralLabel}
           </Link>
         </div>
       </div>

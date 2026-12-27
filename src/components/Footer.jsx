@@ -12,17 +12,18 @@ const navCols = [
     heading: 'Academics',
     links: [
       { label: 'Course Reviews', path: '/academics?tab=0' },
-      { label: 'Specializations & Labs', path: '/academics?tab=1' },
-      { label: 'Academic Resources & PYQs', path: '/academics?tab=2' },
-      { label: 'Flipbook', path: '/academics?tab=3' },
+      { label: 'Academic Resources & PYQs', path: '/academics?tab=1' },
+      { label: 'Research Flipbook', path: '/academics?tab=2' },
+      { label: 'Specializations & Labs', path: '/academics?tab=3' },
     ],
   },
   {
     heading: 'Experiences',
     links: [
       { label: 'Internship Stories', path: '/opportunities?tab=0' },
-      { label: 'Research & Projects (BTP/IDP)', path: '/opportunities?tab=1' },
-      { label: 'Competitions', path: '/opportunities?tab=2' },
+      { label: 'Placement Stories', path: '/opportunities?tab=1' },
+      { label: 'Semester Exchange', path: '/opportunities?tab=2' },
+      { label: 'Research & Projects (BTP/IDP)', path: '/opportunities?tab=3' },
     ],
   },
   {
