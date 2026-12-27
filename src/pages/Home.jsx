@@ -11,7 +11,8 @@
 
 import { Link } from 'react-router-dom'
 import { ArrowRight, BookOpen, Briefcase, FlaskConical, Users, Mail, FileText } from 'lucide-react'
-import { blogs, dampc, courseReviews } from '../data/dummy'
+import { dampc, courseReviews } from '../data/dummy'
+import { experienceBlogs } from '../data/experienceBlogsData'
 import CampusFieldbook from '../components/CampusFieldbook'
 
 // Derive count dynamically from real records
@@ -31,7 +32,7 @@ const actions = [
     icon: FlaskConical,
     label: 'Research Areas',
     desc: `Explore ${SPEC_COUNT} departmental specializations, 17 research laboratories, and faculty profiles.`,
-    path: '/opportunities?tab=1',
+    path: '/opportunities?tab=3',
     cta: 'Explore research',
     variant: 'outline',
   },
@@ -53,17 +54,20 @@ const actions = [
   },
 ]
 
-// Deliberately written, complete summaries for homepage stories
+// Featured stories sourced from verified experienceBlogs
+const featuredSource = experienceBlogs.find(b => b.id === 'intern-arit-bloomberg') || experienceBlogs[0]
+const secondarySource = experienceBlogs.find(b => b.id === 'semex-ctu-prague') || experienceBlogs[1]
+
 const featuredStory = {
-  ...blogs[0],
-  summary:
-    'From reviewing IS 456 provisions to whiteboard design interviews, Rohan Verma shares how thorough structural prep and ETABS modeling led to high-rise construction experience in Hyderabad.',
+  ...featuredSource,
+  category: 'Internship Story',
+  summary: featuredSource.excerpt,
 }
 
 const secondaryStory = {
-  ...blogs[1],
-  summary:
-    'Six months in Switzerland exploring advanced structural mechanics and European research culture, with practical advice on coursework and credit transfer.',
+  ...secondarySource,
+  category: 'Semester Exchange',
+  summary: secondarySource.excerpt,
 }
 
 export default function Home() {
@@ -223,7 +227,7 @@ export default function Home() {
             {/* Featured Story (Left: 7 columns) */}
             <div className="lg:col-span-7 flex flex-col">
               <Link
-                to={`/blogs/${featuredStory.id}`}
+                to={`/opportunities/blog/${featuredStory.id}`}
                 className="group flex-1 flex flex-col justify-between rounded-3xl p-8 sm:p-10 transition-all duration-200 hover-lift"
                 style={{
                   background: '#FBF9F3',
@@ -261,7 +265,7 @@ export default function Home() {
                   style={{ borderColor: '#E8E5DC' }}
                 >
                   <p className="text-meta font-semibold" style={{ color: '#8A8F88' }}>
-                    {featuredStory.author} · {featuredStory.batch} · {featuredStory.date}
+                    {featuredStory.author} · {featuredStory.company} · {featuredStory.role}
                   </p>
                   <span className="btn-text font-bold text-sm" style={{ color: '#173F35' }}>
                     Read story <ArrowRight size={15} />
@@ -273,7 +277,7 @@ export default function Home() {
             {/* Secondary Companion Story (Right: 5 columns) */}
             <div className="lg:col-span-5 flex flex-col">
               <Link
-                to={`/blogs/${secondaryStory.id}`}
+                to={`/opportunities/blog/${secondaryStory.id}`}
                 className="group flex-1 flex flex-col justify-between rounded-3xl p-7 sm:p-8 transition-all duration-200 hover-lift"
                 style={{
                   background: '#FFFFFF',
@@ -311,7 +315,7 @@ export default function Home() {
                   style={{ borderColor: '#F0EDE3' }}
                 >
                   <p className="text-meta" style={{ color: '#8A8F88' }}>
-                    {secondaryStory.author} · {secondaryStory.batch}
+                    {secondaryStory.company} · {secondaryStory.role}
                   </p>
                   <span className="btn-text font-semibold text-sm" style={{ color: '#173F35' }}>
                     Read story <ArrowRight size={14} />

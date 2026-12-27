@@ -17,11 +17,11 @@ import {
 import { flipbookChapters } from '../data/flipbookData'
 
 const CHAPTER_THEMES = {
-  '01': { accent: '#173F35', soft: 'rgba(23,63,53,0.08)', badge: '#173F35', badgeText: '#EBCB63' },
-  '02': { accent: '#7c2d12', soft: 'rgba(124,45,18,0.08)', badge: '#7c2d12', badgeText: '#FEF3C7' },
-  '03': { accent: '#1e3a8a', soft: 'rgba(30,58,138,0.08)', badge: '#1e3a8a', badgeText: '#DBEAFE' },
-  '04': { accent: '#0f766e', soft: 'rgba(15,118,110,0.08)', badge: '#0f766e', badgeText: '#CCFBF1' },
-  '05': { accent: '#1d4ed8', soft: 'rgba(29,78,216,0.08)', badge: '#1d4ed8', badgeText: '#E0E7FF' },
+  '01': { accent: '#173F35', soft: 'rgba(23,63,53,0.07)', badge: '#173F35', badgeText: '#EBCB63' },
+  '02': { accent: '#1E5246', soft: 'rgba(30,82,70,0.07)', badge: '#1E5246', badgeText: '#EBCB63' },
+  '03': { accent: '#173F35', soft: 'rgba(23,63,53,0.07)', badge: '#24584C', badgeText: '#F7F5EE' },
+  '04': { accent: '#1E5246', soft: 'rgba(235,203,99,0.16)', badge: '#EBCB63', badgeText: '#173F35' },
+  '05': { accent: '#173F35', soft: 'rgba(23,63,53,0.07)', badge: '#173F35', badgeText: '#F7F5EE' },
 }
 
 function buildBookPages() {

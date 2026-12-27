@@ -553,16 +553,16 @@ export default function Opportunities() {
                     key={blog.id}
                     to={`/opportunities/blog/${blog.id}`}
                     className="group text-left rounded-2xl hover-lift transition-all flex flex-col justify-between overflow-hidden"
-                    style={{ background: '#FFFFFF', border: '1px solid #E2DFD3', boxShadow: '0 2px 10px rgba(29,78,216,0.05)', textDecoration: 'none' }}
+                    style={{ background: '#FFFFFF', border: '1px solid #E2DFD3', boxShadow: '0 2px 10px rgba(23,63,53,0.04)', textDecoration: 'none' }}
                   >
                     <div>
-                      <div className="px-6 pt-5 pb-4 flex items-start justify-between gap-3" style={{ background: 'linear-gradient(180deg, rgba(37,99,235,0.05) 0%, rgba(255,255,255,0) 100%)', borderBottom: '1px solid #F3F0E6' }}>
+                      <div className="px-6 pt-5 pb-4 flex items-start justify-between gap-3" style={{ background: 'linear-gradient(180deg, rgba(23,63,53,0.05) 0%, rgba(255,255,255,0) 100%)', borderBottom: '1px solid #F3F0E6' }}>
                         <div className="flex items-center gap-3 min-w-0">
-                          <div className="w-11 h-11 rounded-xl flex items-center justify-center shrink-0" style={{ background: '#1e3a8a', color: '#DBEAFE' }}>
+                          <div className="w-11 h-11 rounded-xl flex items-center justify-center shrink-0" style={{ background: '#173F35', color: '#EBCB63' }}>
                             <Icon size={20} />
                           </div>
                           <div className="min-w-0">
-                            <h3 className="font-bold text-lg leading-tight truncate group-hover:text-[#1d4ed8] transition-colors" style={{ color: '#20241F' }}>
+                            <h3 className="font-bold text-lg leading-tight truncate group-hover:text-[#173F35] transition-colors" style={{ color: '#20241F' }}>
                               {blog.company}
                             </h3>
                             <p className="text-meta font-medium truncate mt-0.5" style={{ color: '#5A5F59' }}>
@@ -582,14 +582,14 @@ export default function Opportunities() {
                     </div>
                     <div className="flex items-center justify-between mx-6 mt-4 py-3.5" style={{ borderTop: '1px solid #F0EDE3' }}>
                       <div className="flex items-center gap-2 min-w-0 pr-2">
-                        <span className="w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold shrink-0" style={{ background: 'rgba(37,99,235,0.1)', color: '#1d4ed8' }}>
+                        <span className="w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold shrink-0" style={{ background: '#F0EDE3', color: '#173F35' }}>
                           {blog.author.charAt(0)}
                         </span>
                         <span className="text-small font-medium truncate" style={{ color: '#5A5F59' }}>
                           {blog.author}
                         </span>
                       </div>
-                      <span className="inline-flex items-center gap-1 text-meta font-bold px-3 py-1 rounded-full shrink-0 transition-colors group-hover:bg-[#1e3a8a] group-hover:text-white" style={{ background: 'rgba(37,99,235,0.08)', color: '#1d4ed8' }}>
+                      <span className="inline-flex items-center gap-1 text-meta font-bold px-3 py-1 rounded-full shrink-0 transition-colors group-hover:bg-[#173F35] group-hover:text-[#F7F5EE]" style={{ background: '#F3F0E6', color: '#173F35' }}>
                         Read <ChevronRight size={12} />
                       </span>
                     </div>
@@ -612,15 +612,15 @@ export default function Opportunities() {
                   key={blog.id}
                   to={`/opportunities/blog/${blog.id}`}
                   className="group text-left rounded-2xl hover-lift transition-all flex flex-col justify-between overflow-hidden"
-                  style={{ background: '#FFFFFF', border: '1px solid #E2DFD3', boxShadow: '0 2px 10px rgba(180,83,9,0.05)', textDecoration: 'none' }}
+                  style={{ background: '#FFFFFF', border: '1px solid #E2DFD3', boxShadow: '0 2px 10px rgba(23,63,53,0.04)', textDecoration: 'none' }}
                 >
                   <div>
-                    <div className="px-6 pt-5 pb-4 flex items-center gap-3" style={{ background: 'linear-gradient(180deg, rgba(217,119,6,0.06) 0%, rgba(255,255,255,0) 100%)', borderBottom: '1px solid #F3F0E6' }}>
-                      <div className="w-11 h-11 rounded-xl flex items-center justify-center shrink-0" style={{ background: '#92400e', color: '#FEF3C7' }}>
+                    <div className="px-6 pt-5 pb-4 flex items-center gap-3" style={{ background: 'linear-gradient(180deg, rgba(235,203,99,0.12) 0%, rgba(255,255,255,0) 100%)', borderBottom: '1px solid #F3F0E6' }}>
+                      <div className="w-11 h-11 rounded-xl flex items-center justify-center shrink-0" style={{ background: '#EBCB63', color: '#173F35' }}>
                         <Globe size={20} />
                       </div>
                       <div className="min-w-0">
-                        <h3 className="font-bold text-lg leading-tight truncate group-hover:text-[#b45309] transition-colors" style={{ color: '#20241F' }}>
+                        <h3 className="font-bold text-lg leading-tight truncate group-hover:text-[#173F35] transition-colors" style={{ color: '#20241F' }}>
                           {blog.company}
                         </h3>
                         <p className="text-meta font-medium truncate mt-0.5" style={{ color: '#5A5F59' }}>
@@ -638,7 +638,7 @@ export default function Opportunities() {
                     <span className="text-small font-medium truncate pr-2" style={{ color: '#5A5F59' }}>
                       Civil Engineering
                     </span>
-                    <span className="inline-flex items-center gap-1 text-meta font-bold px-3 py-1 rounded-full shrink-0 transition-colors group-hover:bg-[#92400e] group-hover:text-white" style={{ background: 'rgba(217,119,6,0.1)', color: '#b45309' }}>
+                    <span className="inline-flex items-center gap-1 text-meta font-bold px-3 py-1 rounded-full shrink-0 transition-colors group-hover:bg-[#173F35] group-hover:text-[#F7F5EE]" style={{ background: 'rgba(235,203,99,0.22)', color: '#7c5e10' }}>
                       Read <ChevronRight size={12} />
                     </span>
                   </div>

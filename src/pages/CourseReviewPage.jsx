@@ -19,9 +19,9 @@ const typeColors = {
   "Policy / Open Elective":     { bg: "rgba(217,119,6,0.1)",  text: "#b45309" },
 }
 const diffColors = {
-  Easy:   { bg: "rgba(5,150,105,0.1)",  text: "#047857" },
-  Medium: { bg: "rgba(37,99,235,0.1)",  text: "#1d4ed8" },
-  Hard:   { bg: "rgba(220,38,38,0.1)",  text: "#b91c1c" },
+  Easy:   { bg: "rgba(16,185,129,0.12)", text: "#047857" },
+  Medium: { bg: "rgba(217,119,6,0.12)",  text: "#b45309" },
+  Hard:   { bg: "rgba(225,29,72,0.12)",  text: "#be123c" },
 }
 function Tag({ label, colorKey, colors }) {
   const c = (colors && colors[colorKey]) || { bg: "rgba(0,0,0,0.06)", text: "#374151" }
